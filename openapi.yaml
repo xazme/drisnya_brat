@@ -1,0 +1,2396 @@
+openapi: 3.1.0
+info:
+  title: Productization Management API
+  description: "Management REST API of the productization reference catalog: car brands,\
+    \ brand models, model generations, generation bodies, vehicle specs, engines,\
+    \ gearboxes, power trains and vehicles"
+  version: v1
+servers:
+  - url: /
+tags:
+  - name: Brand Models
+    description: Management API for Brand Models
+  - name: Car Brands
+    description: Management API for Car Brands
+  - name: Vehicle Specs
+    description: Management API for Vehicle Specs
+  - name: Vehicles
+    description: Management API for Vehicles
+  - name: Gearboxes
+    description: Management API for Gearboxes
+  - name: Generation Bodies
+    description: Management API for Generation Bodies
+  - name: Engines
+    description: Management API for Engines
+  - name: Power Trains
+    description: Management API for Power Trains
+  - name: Model Generations
+    description: Management API for Model Generations
+paths:
+  /api/v1/management/productization/vehicles:
+    get:
+      tags:
+        - Vehicles
+      summary: Get vehicles lookup page with cursor pagination
+      operationId: getAll
+      parameters:
+        - name: carBrandId
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: brandModelId
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: modelGenerationId
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: generationBodyId
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: engineId
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: gearboxId
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: wheelDrive
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - FWD
+              - RWD
+              - AWD
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: includeDeleted
+          in: query
+          required: false
+          schema:
+            type: boolean
+            default: false
+        - name: cursor
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: size
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int32
+            default: 50
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CursorPageVehicleLookupResponse"
+    post:
+      tags:
+        - Vehicles
+      summary: Create a new vehicle
+      operationId: create
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateVehicleRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/VehicleIdResponse"
+  /api/v1/management/productization/vehicle-specs:
+    get:
+      tags:
+        - Vehicle Specs
+      summary: Get vehicle specs lookup list
+      operationId: getAll_1
+      parameters:
+        - name: generationBodyId
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: includeDeleted
+          in: query
+          required: false
+          schema:
+            type: boolean
+            default: false
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/VehicleSpecLookupResponse"
+    post:
+      tags:
+        - Vehicle Specs
+      summary: Create a new vehicle spec
+      operationId: create_1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateVehicleSpecRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/VehicleSpecIdResponse"
+  /api/v1/management/productization/power-trains:
+    get:
+      tags:
+        - Power Trains
+      summary: Get power trains lookup list
+      operationId: getAll_2
+      parameters:
+        - name: engineId
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: gearboxId
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: includeDeleted
+          in: query
+          required: false
+          schema:
+            type: boolean
+            default: false
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PowerTrainLookupResponse"
+    post:
+      tags:
+        - Power Trains
+      summary: Create a new power train
+      operationId: create_2
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePowerTrainRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/PowerTrainIdResponse"
+  /api/v1/management/productization/model-generations:
+    get:
+      tags:
+        - Model Generations
+      summary: Get model generations lookup list
+      operationId: getAll_3
+      parameters:
+        - name: brandModelId
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: prefix
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: includeDeleted
+          in: query
+          required: false
+          schema:
+            type: boolean
+            default: false
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ModelGenerationLookupResponse"
+    post:
+      tags:
+        - Model Generations
+      summary: Create a new model generation
+      operationId: create_3
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateModelGenerationRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ModelGenerationIdResponse"
+  /api/v1/management/productization/generation-bodies:
+    get:
+      tags:
+        - Generation Bodies
+      summary: Get generation bodies lookup list
+      operationId: getAll_4
+      parameters:
+        - name: modelGenerationId
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: prefix
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: includeDeleted
+          in: query
+          required: false
+          schema:
+            type: boolean
+            default: false
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GenerationBodyLookupResponse"
+    post:
+      tags:
+        - Generation Bodies
+      summary: Create a new generation body
+      operationId: create_4
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateGenerationBodyRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/GenerationBodyIdResponse"
+  /api/v1/management/productization/gearboxes:
+    get:
+      tags:
+        - Gearboxes
+      summary: Get gearboxes lookup list
+      operationId: getAll_5
+      parameters:
+        - name: carBrandId
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: prefix
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: includeDeleted
+          in: query
+          required: false
+          schema:
+            type: boolean
+            default: false
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GearboxLookupResponse"
+    post:
+      tags:
+        - Gearboxes
+      summary: Create a new gearbox
+      operationId: create_5
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateGearboxRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/GearboxIdResponse"
+  /api/v1/management/productization/engines:
+    get:
+      tags:
+        - Engines
+      summary: Get engines lookup list
+      operationId: getAll_6
+      parameters:
+        - name: carBrandId
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: prefix
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: includeDeleted
+          in: query
+          required: false
+          schema:
+            type: boolean
+            default: false
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/EngineLookupResponse"
+    post:
+      tags:
+        - Engines
+      summary: Create a new engine
+      operationId: create_6
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateEngineRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/EngineIdResponse"
+  /api/v1/management/productization/car-brands:
+    get:
+      tags:
+        - Car Brands
+      summary: Get car brands lookup list (with optional prefix search and soft-delete
+        filter)
+      operationId: getAll_7
+      parameters:
+        - name: prefix
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: includeDeleted
+          in: query
+          required: false
+          schema:
+            type: boolean
+            default: false
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CarBrandLookupResponse"
+    post:
+      tags:
+        - Car Brands
+      summary: Create a new car brand
+      operationId: create_7
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCarBrandRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CarBrandIdResponse"
+  /api/v1/management/productization/brand-models:
+    get:
+      tags:
+        - Brand Models
+      summary: Get brand models lookup list
+      operationId: getAll_8
+      parameters:
+        - name: carBrandId
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: prefix
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: includeDeleted
+          in: query
+          required: false
+          schema:
+            type: boolean
+            default: false
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BrandModelLookupResponse"
+    post:
+      tags:
+        - Brand Models
+      summary: Create a new brand model
+      operationId: create_8
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateBrandModelRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/BrandModelIdResponse"
+  /api/v1/management/productization/vehicles/{id}/recover:
+    patch:
+      tags:
+        - Vehicles
+      summary: Recover a soft-deleted vehicle by id
+      operationId: recover
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/vehicle-specs/{id}/wheel-position:
+    patch:
+      tags:
+        - Vehicle Specs
+      summary: Change wheel position of an existing vehicle spec
+      operationId: changeWheelPosition
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChangeVehicleSpecWheelPositionRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/vehicle-specs/{id}/recover:
+    patch:
+      tags:
+        - Vehicle Specs
+      summary: Recover a soft-deleted vehicle spec by id
+      operationId: recover_1
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/power-trains/{id}/wheel-drive:
+    patch:
+      tags:
+        - Power Trains
+      summary: Change wheel drive of an existing power train
+      operationId: changeWheelDrive
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChangePowerTrainWheelDriveRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/power-trains/{id}/recover:
+    patch:
+      tags:
+        - Power Trains
+      summary: Recover a soft-deleted power train by id
+      operationId: recover_2
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/model-generations/{id}/restyling:
+    patch:
+      tags:
+        - Model Generations
+      summary: Change restyling status of an existing model generation
+      operationId: changeRestylingStatus
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChangeModelGenerationRestylingStatusRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/model-generations/{id}/recover:
+    patch:
+      tags:
+        - Model Generations
+      summary: Recover a soft-deleted model generation by id
+      operationId: recover_3
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/model-generations/{id}/production-period:
+    patch:
+      tags:
+        - Model Generations
+      summary: Change production period of an existing model generation
+      operationId: changeProductionPeriod
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChangeModelGenerationProductionPeriodRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/model-generations/{id}/name:
+    patch:
+      tags:
+        - Model Generations
+      summary: Rename an existing model generation
+      operationId: rename
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RenameModelGenerationRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/generation-bodies/{id}/recover:
+    patch:
+      tags:
+        - Generation Bodies
+      summary: Recover a soft-deleted generation body by id
+      operationId: recover_4
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/generation-bodies/{id}/code:
+    patch:
+      tags:
+        - Generation Bodies
+      summary: Change code of an existing generation body
+      operationId: changeCode
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChangeGenerationBodyCodeRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/generation-bodies/{id}/body-type:
+    patch:
+      tags:
+        - Generation Bodies
+      summary: Change body type of an existing generation body
+      operationId: changeBodyType
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChangeGenerationBodyTypeRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/gearboxes/{id}/type:
+    patch:
+      tags:
+        - Gearboxes
+      summary: Change type of an existing gearbox
+      operationId: changeType
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChangeGearboxTypeRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/gearboxes/{id}/stages:
+    patch:
+      tags:
+        - Gearboxes
+      summary: Change stages of an existing gearbox
+      operationId: changeStages
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChangeGearboxStagesRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/gearboxes/{id}/recover:
+    patch:
+      tags:
+        - Gearboxes
+      summary: Recover a soft-deleted gearbox by id
+      operationId: recover_5
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/gearboxes/{id}/code:
+    patch:
+      tags:
+        - Gearboxes
+      summary: Change code of an existing gearbox
+      operationId: changeCode_1
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChangeGearboxCodeRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/engines/{id}/recover:
+    patch:
+      tags:
+        - Engines
+      summary: Recover a soft-deleted engine by id
+      operationId: recover_6
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/engines/{id}/fuel-type:
+    patch:
+      tags:
+        - Engines
+      summary: Change fuel type of an existing engine
+      operationId: changeFuelType
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChangeEngineFuelTypeRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/engines/{id}/fuel-injection-system:
+    patch:
+      tags:
+        - Engines
+      summary: Change fuel injection system of an existing engine
+      operationId: changeFuelInjectionSystem
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChangeEngineFuelInjectionSystemRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/engines/{id}/code:
+    patch:
+      tags:
+        - Engines
+      summary: Change code of an existing engine
+      operationId: changeCode_2
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChangeEngineCodeRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/engines/{id}/capacity:
+    patch:
+      tags:
+        - Engines
+      summary: Change capacity of an existing engine
+      operationId: changeCapacity
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChangeEngineCapacityRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/car-brands/{id}/recover:
+    patch:
+      tags:
+        - Car Brands
+      summary: Recover a soft-deleted car brand by id
+      operationId: recover_7
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/car-brands/{id}/name:
+    patch:
+      tags:
+        - Car Brands
+      summary: Rename an existing car brand
+      operationId: rename_1
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RenameCarBrandRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/brand-models/{id}/recover:
+    patch:
+      tags:
+        - Brand Models
+      summary: Recover a soft-deleted brand model by id
+      operationId: recover_8
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/brand-models/{id}/name:
+    patch:
+      tags:
+        - Brand Models
+      summary: Rename an existing brand model
+      operationId: rename_2
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RenameBrandModelRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/vehicles/{id}:
+    get:
+      tags:
+        - Vehicles
+      summary: Get vehicle details by id
+      operationId: getById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/VehicleDetailsResponse"
+    delete:
+      tags:
+        - Vehicles
+      summary: Soft delete a vehicle by id
+      operationId: delete
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/vehicle-specs/{id}:
+    get:
+      tags:
+        - Vehicle Specs
+      summary: Get vehicle spec details by id
+      operationId: getById_1
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/VehicleSpecDetailsResponse"
+    delete:
+      tags:
+        - Vehicle Specs
+      summary: Soft delete a vehicle spec by id
+      operationId: delete_1
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/power-trains/{id}:
+    get:
+      tags:
+        - Power Trains
+      summary: Get power train details by id
+      operationId: getById_2
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/PowerTrainDetailsResponse"
+    delete:
+      tags:
+        - Power Trains
+      summary: Soft delete a power train by id
+      operationId: delete_2
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/model-generations/{id}:
+    get:
+      tags:
+        - Model Generations
+      summary: Get model generation details by id
+      operationId: getById_3
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ModelGenerationDetailsResponse"
+    delete:
+      tags:
+        - Model Generations
+      summary: Soft delete a model generation by id
+      operationId: delete_3
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/generation-bodies/{id}:
+    get:
+      tags:
+        - Generation Bodies
+      summary: Get generation body details by id
+      operationId: getById_4
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/GenerationBodyDetailsResponse"
+    delete:
+      tags:
+        - Generation Bodies
+      summary: Soft delete a generation body by id
+      operationId: delete_4
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/gearboxes/{id}:
+    get:
+      tags:
+        - Gearboxes
+      summary: Get gearbox details by id
+      operationId: getById_5
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/GearboxDetailsResponse"
+    delete:
+      tags:
+        - Gearboxes
+      summary: Soft delete a gearbox by id
+      operationId: delete_5
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/engines/{id}:
+    get:
+      tags:
+        - Engines
+      summary: Get engine details by id
+      operationId: getById_6
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/EngineDetailsResponse"
+    delete:
+      tags:
+        - Engines
+      summary: Soft delete an engine by id
+      operationId: delete_6
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/car-brands/{id}:
+    get:
+      tags:
+        - Car Brands
+      summary: Get car brand details by id
+      operationId: getById_7
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/CarBrandDetailsResponse"
+    delete:
+      tags:
+        - Car Brands
+      summary: Soft delete a car brand by id
+      operationId: delete_7
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/brand-models/{id}:
+    get:
+      tags:
+        - Brand Models
+      summary: Get brand model details by id
+      operationId: getById_8
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/BrandModelDetailsResponse"
+    delete:
+      tags:
+        - Brand Models
+      summary: Soft delete a brand model by id
+      operationId: delete_8
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+components:
+  schemas:
+    CreateVehicleRequest:
+      type: object
+      properties:
+        vehicleSpecId:
+          type: string
+          format: uuid
+        powerTrainId:
+          type: string
+          format: uuid
+      required:
+        - powerTrainId
+        - vehicleSpecId
+    VehicleIdResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+    CreateVehicleSpecRequest:
+      type: object
+      properties:
+        generationBodyId:
+          type: string
+          format: uuid
+        wheelPosition:
+          type: string
+          enum:
+            - LEFT
+            - RIGHT
+      required:
+        - generationBodyId
+        - wheelPosition
+    VehicleSpecIdResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+    CreatePowerTrainRequest:
+      type: object
+      properties:
+        engineId:
+          type: string
+          format: uuid
+        gearboxId:
+          type: string
+          format: uuid
+        wheelDrive:
+          type: string
+          enum:
+            - FWD
+            - RWD
+            - AWD
+      required:
+        - engineId
+        - gearboxId
+        - wheelDrive
+    PowerTrainIdResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+    CreateModelGenerationRequest:
+      type: object
+      properties:
+        brandModelId:
+          type: string
+          format: uuid
+        name:
+          type: string
+        startYear:
+          type: integer
+          format: int32
+        endYear:
+          type: integer
+          format: int32
+        isRestyling:
+          type: boolean
+      required:
+        - brandModelId
+        - name
+    ModelGenerationIdResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+    CreateGenerationBodyRequest:
+      type: object
+      properties:
+        modelGenerationId:
+          type: string
+          format: uuid
+        code:
+          type: string
+        bodyType:
+          type: string
+          enum:
+            - SALOON
+            - HATCHBACK
+            - ESTATE
+            - COUPE
+            - CONVERTIBLE
+            - SUV
+            - CLOSED_OFF_ROAD_VEHICLE
+            - OPEN_OFF_ROAD_VEHICLE
+            - MPV
+            - TARGA
+            - ROADSTER
+            - FASTBACK
+            - VAN
+            - BOX
+            - BOX_BODY_ESTATE
+            - BUS
+            - PLATFORM_CHASSIS
+            - PICKUP
+            - DUMP_TRUCK
+            - TRUCK_TRACTOR
+            - MIXER
+            - CRANE_TRUCK
+      required:
+        - bodyType
+        - code
+        - modelGenerationId
+    GenerationBodyIdResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+    CreateGearboxRequest:
+      type: object
+      properties:
+        carBrandId:
+          type: string
+          format: uuid
+        code:
+          type: string
+        type:
+          type: string
+          enum:
+            - MANUAL_TRANSMISSION
+            - AUTOMATIC_TRANSMISSION
+            - DUAL_CLUTCH_TRANSMISSION
+            - AUTOMATED_MANUAL_TRANSMISSION
+            - CVT
+            - SEMI_AUTOMATIC
+            - PLANETARY_GEAR
+            - REDUCTION_GEAR
+            - DIRECT_DRIVE
+        stages:
+          type: integer
+          format: int32
+      required:
+        - carBrandId
+        - code
+        - stages
+        - type
+    GearboxIdResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+    CreateEngineRequest:
+      type: object
+      properties:
+        carBrandId:
+          type: string
+          format: uuid
+        code:
+          type: string
+        capacity:
+          type: number
+        fuelType:
+          type: string
+          enum:
+            - PETROL
+            - DIESEL
+            - HYBRID
+            - ELECTRIC
+            - LPG
+        fuelInjectionSystem:
+          type: string
+          enum:
+            - DIRECT_INJECTION
+            - INTAKE_MANIFOLD_INJECTION_CARBURETTOR
+            - MULTI_POINT_INJECTION
+            - SINGLE_POINT_INJECTION
+            - CARBURETTOR
+            - DUAL_INJECTION
+            - COMMON_RAIL
+            - UNIT_INJECTOR
+            - UNIT_PUMP
+            - PRECHAMBER
+            - SWIRL_CHAMBER
+            - DISTRIBUTOR_INJECTION_PUMP
+            - IN_LINE_INJECTION_PUMP
+      required:
+        - capacity
+        - carBrandId
+        - code
+        - fuelInjectionSystem
+        - fuelType
+    EngineIdResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+    CreateCarBrandRequest:
+      type: object
+      properties:
+        name:
+          type: string
+      required:
+        - name
+    CarBrandIdResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+    CreateBrandModelRequest:
+      type: object
+      properties:
+        carBrandId:
+          type: string
+          format: uuid
+        name:
+          type: string
+      required:
+        - carBrandId
+        - name
+    BrandModelIdResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+    ChangeVehicleSpecWheelPositionRequest:
+      type: object
+      properties:
+        wheelPosition:
+          type: string
+          enum:
+            - LEFT
+            - RIGHT
+      required:
+        - wheelPosition
+    ChangePowerTrainWheelDriveRequest:
+      type: object
+      properties:
+        wheelDrive:
+          type: string
+          enum:
+            - FWD
+            - RWD
+            - AWD
+      required:
+        - wheelDrive
+    ChangeModelGenerationRestylingStatusRequest:
+      type: object
+      properties:
+        isRestyling:
+          type: boolean
+      required:
+        - isRestyling
+    ChangeModelGenerationProductionPeriodRequest:
+      type: object
+      properties:
+        startYear:
+          type: integer
+          format: int32
+        endYear:
+          type: integer
+          format: int32
+    RenameModelGenerationRequest:
+      type: object
+      properties:
+        newName:
+          type: string
+      required:
+        - newName
+    ChangeGenerationBodyCodeRequest:
+      type: object
+      properties:
+        newCode:
+          type: string
+      required:
+        - newCode
+    ChangeGenerationBodyTypeRequest:
+      type: object
+      properties:
+        bodyType:
+          type: string
+          enum:
+            - SALOON
+            - HATCHBACK
+            - ESTATE
+            - COUPE
+            - CONVERTIBLE
+            - SUV
+            - CLOSED_OFF_ROAD_VEHICLE
+            - OPEN_OFF_ROAD_VEHICLE
+            - MPV
+            - TARGA
+            - ROADSTER
+            - FASTBACK
+            - VAN
+            - BOX
+            - BOX_BODY_ESTATE
+            - BUS
+            - PLATFORM_CHASSIS
+            - PICKUP
+            - DUMP_TRUCK
+            - TRUCK_TRACTOR
+            - MIXER
+            - CRANE_TRUCK
+      required:
+        - bodyType
+    ChangeGearboxTypeRequest:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - MANUAL_TRANSMISSION
+            - AUTOMATIC_TRANSMISSION
+            - DUAL_CLUTCH_TRANSMISSION
+            - AUTOMATED_MANUAL_TRANSMISSION
+            - CVT
+            - SEMI_AUTOMATIC
+            - PLANETARY_GEAR
+            - REDUCTION_GEAR
+            - DIRECT_DRIVE
+      required:
+        - type
+    ChangeGearboxStagesRequest:
+      type: object
+      properties:
+        stages:
+          type: integer
+          format: int32
+      required:
+        - stages
+    ChangeGearboxCodeRequest:
+      type: object
+      properties:
+        newCode:
+          type: string
+      required:
+        - newCode
+    ChangeEngineFuelTypeRequest:
+      type: object
+      properties:
+        fuelType:
+          type: string
+          enum:
+            - PETROL
+            - DIESEL
+            - HYBRID
+            - ELECTRIC
+            - LPG
+      required:
+        - fuelType
+    ChangeEngineFuelInjectionSystemRequest:
+      type: object
+      properties:
+        fuelInjectionSystem:
+          type: string
+          enum:
+            - DIRECT_INJECTION
+            - INTAKE_MANIFOLD_INJECTION_CARBURETTOR
+            - MULTI_POINT_INJECTION
+            - SINGLE_POINT_INJECTION
+            - CARBURETTOR
+            - DUAL_INJECTION
+            - COMMON_RAIL
+            - UNIT_INJECTOR
+            - UNIT_PUMP
+            - PRECHAMBER
+            - SWIRL_CHAMBER
+            - DISTRIBUTOR_INJECTION_PUMP
+            - IN_LINE_INJECTION_PUMP
+      required:
+        - fuelInjectionSystem
+    ChangeEngineCodeRequest:
+      type: object
+      properties:
+        newCode:
+          type: string
+      required:
+        - newCode
+    ChangeEngineCapacityRequest:
+      type: object
+      properties:
+        capacity:
+          type: number
+      required:
+        - capacity
+    RenameCarBrandRequest:
+      type: object
+      properties:
+        newName:
+          type: string
+      required:
+        - newName
+    RenameBrandModelRequest:
+      type: object
+      properties:
+        newName:
+          type: string
+      required:
+        - newName
+    CursorPageVehicleLookupResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/VehicleLookupResponse"
+        nextCursor:
+          type: string
+        hasNext:
+          type: boolean
+    VehicleLookupResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        carBrandId:
+          type: string
+          format: uuid
+        carBrandName:
+          type: string
+        brandModelId:
+          type: string
+          format: uuid
+        brandModelName:
+          type: string
+        modelGenerationId:
+          type: string
+          format: uuid
+        modelGenerationName:
+          type: string
+        generationBodyId:
+          type: string
+          format: uuid
+        generationBodyCode:
+          type: string
+        generationBodyType:
+          type: string
+          enum:
+            - SALOON
+            - HATCHBACK
+            - ESTATE
+            - COUPE
+            - CONVERTIBLE
+            - SUV
+            - CLOSED_OFF_ROAD_VEHICLE
+            - OPEN_OFF_ROAD_VEHICLE
+            - MPV
+            - TARGA
+            - ROADSTER
+            - FASTBACK
+            - VAN
+            - BOX
+            - BOX_BODY_ESTATE
+            - BUS
+            - PLATFORM_CHASSIS
+            - PICKUP
+            - DUMP_TRUCK
+            - TRUCK_TRACTOR
+            - MIXER
+            - CRANE_TRUCK
+        vehicleSpecId:
+          type: string
+          format: uuid
+        vehicleSpecWheelPosition:
+          type: string
+          enum:
+            - LEFT
+            - RIGHT
+        engineId:
+          type: string
+          format: uuid
+        engineCode:
+          type: string
+        engineCapacity:
+          type: number
+        engineFuelType:
+          type: string
+          enum:
+            - PETROL
+            - DIESEL
+            - HYBRID
+            - ELECTRIC
+            - LPG
+        gearboxId:
+          type: string
+          format: uuid
+        gearboxCode:
+          type: string
+        gearboxType:
+          type: string
+          enum:
+            - MANUAL_TRANSMISSION
+            - AUTOMATIC_TRANSMISSION
+            - DUAL_CLUTCH_TRANSMISSION
+            - AUTOMATED_MANUAL_TRANSMISSION
+            - CVT
+            - SEMI_AUTOMATIC
+            - PLANETARY_GEAR
+            - REDUCTION_GEAR
+            - DIRECT_DRIVE
+        powerTrainId:
+          type: string
+          format: uuid
+        powerTrainWheelDrive:
+          type: string
+          enum:
+            - FWD
+            - RWD
+            - AWD
+        isDeleted:
+          type: boolean
+    VehicleDetailsResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        carBrandId:
+          type: string
+          format: uuid
+        carBrandName:
+          type: string
+        brandModelId:
+          type: string
+          format: uuid
+        brandModelName:
+          type: string
+        modelGenerationId:
+          type: string
+          format: uuid
+        modelGenerationName:
+          type: string
+        generationBodyId:
+          type: string
+          format: uuid
+        generationBodyCode:
+          type: string
+        generationBodyType:
+          type: string
+          enum:
+            - SALOON
+            - HATCHBACK
+            - ESTATE
+            - COUPE
+            - CONVERTIBLE
+            - SUV
+            - CLOSED_OFF_ROAD_VEHICLE
+            - OPEN_OFF_ROAD_VEHICLE
+            - MPV
+            - TARGA
+            - ROADSTER
+            - FASTBACK
+            - VAN
+            - BOX
+            - BOX_BODY_ESTATE
+            - BUS
+            - PLATFORM_CHASSIS
+            - PICKUP
+            - DUMP_TRUCK
+            - TRUCK_TRACTOR
+            - MIXER
+            - CRANE_TRUCK
+        vehicleSpecId:
+          type: string
+          format: uuid
+        vehicleSpecWheelPosition:
+          type: string
+          enum:
+            - LEFT
+            - RIGHT
+        engineId:
+          type: string
+          format: uuid
+        engineCode:
+          type: string
+        engineCapacity:
+          type: number
+        engineFuelType:
+          type: string
+          enum:
+            - PETROL
+            - DIESEL
+            - HYBRID
+            - ELECTRIC
+            - LPG
+        gearboxId:
+          type: string
+          format: uuid
+        gearboxCode:
+          type: string
+        gearboxType:
+          type: string
+          enum:
+            - MANUAL_TRANSMISSION
+            - AUTOMATIC_TRANSMISSION
+            - DUAL_CLUTCH_TRANSMISSION
+            - AUTOMATED_MANUAL_TRANSMISSION
+            - CVT
+            - SEMI_AUTOMATIC
+            - PLANETARY_GEAR
+            - REDUCTION_GEAR
+            - DIRECT_DRIVE
+        powerTrainId:
+          type: string
+          format: uuid
+        powerTrainWheelDrive:
+          type: string
+          enum:
+            - FWD
+            - RWD
+            - AWD
+        isDeleted:
+          type: boolean
+        createdDateTimeUtc:
+          type: string
+          format: date-time
+        updatedDateTimeUtc:
+          type: string
+          format: date-time
+    VehicleSpecLookupResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        generationBodyId:
+          type: string
+          format: uuid
+        wheelPosition:
+          type: string
+          enum:
+            - LEFT
+            - RIGHT
+        isDeleted:
+          type: boolean
+    VehicleSpecDetailsResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        generationBodyId:
+          type: string
+          format: uuid
+        wheelPosition:
+          type: string
+          enum:
+            - LEFT
+            - RIGHT
+        isDeleted:
+          type: boolean
+        createdDateTimeUtc:
+          type: string
+          format: date-time
+        updatedDateTimeUtc:
+          type: string
+          format: date-time
+    PowerTrainLookupResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        engineId:
+          type: string
+          format: uuid
+        gearboxId:
+          type: string
+          format: uuid
+        wheelDrive:
+          type: string
+          enum:
+            - FWD
+            - RWD
+            - AWD
+        isDeleted:
+          type: boolean
+    PowerTrainDetailsResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        engineId:
+          type: string
+          format: uuid
+        gearboxId:
+          type: string
+          format: uuid
+        wheelDrive:
+          type: string
+          enum:
+            - FWD
+            - RWD
+            - AWD
+        isDeleted:
+          type: boolean
+        createdDateTimeUtc:
+          type: string
+          format: date-time
+        updatedDateTimeUtc:
+          type: string
+          format: date-time
+    ModelGenerationLookupResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        brandModelId:
+          type: string
+          format: uuid
+        name:
+          type: string
+        startYear:
+          type: integer
+          format: int32
+        endYear:
+          type: integer
+          format: int32
+        isRestyling:
+          type: boolean
+        isDeleted:
+          type: boolean
+    ModelGenerationDetailsResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        brandModelId:
+          type: string
+          format: uuid
+        name:
+          type: string
+        startYear:
+          type: integer
+          format: int32
+        endYear:
+          type: integer
+          format: int32
+        isRestyling:
+          type: boolean
+        isDeleted:
+          type: boolean
+        createdDateTimeUtc:
+          type: string
+          format: date-time
+        updatedDateTimeUtc:
+          type: string
+          format: date-time
+    GenerationBodyLookupResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        modelGenerationId:
+          type: string
+          format: uuid
+        code:
+          type: string
+        bodyType:
+          type: string
+          enum:
+            - SALOON
+            - HATCHBACK
+            - ESTATE
+            - COUPE
+            - CONVERTIBLE
+            - SUV
+            - CLOSED_OFF_ROAD_VEHICLE
+            - OPEN_OFF_ROAD_VEHICLE
+            - MPV
+            - TARGA
+            - ROADSTER
+            - FASTBACK
+            - VAN
+            - BOX
+            - BOX_BODY_ESTATE
+            - BUS
+            - PLATFORM_CHASSIS
+            - PICKUP
+            - DUMP_TRUCK
+            - TRUCK_TRACTOR
+            - MIXER
+            - CRANE_TRUCK
+        isDeleted:
+          type: boolean
+    GenerationBodyDetailsResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        modelGenerationId:
+          type: string
+          format: uuid
+        code:
+          type: string
+        bodyType:
+          type: string
+          enum:
+            - SALOON
+            - HATCHBACK
+            - ESTATE
+            - COUPE
+            - CONVERTIBLE
+            - SUV
+            - CLOSED_OFF_ROAD_VEHICLE
+            - OPEN_OFF_ROAD_VEHICLE
+            - MPV
+            - TARGA
+            - ROADSTER
+            - FASTBACK
+            - VAN
+            - BOX
+            - BOX_BODY_ESTATE
+            - BUS
+            - PLATFORM_CHASSIS
+            - PICKUP
+            - DUMP_TRUCK
+            - TRUCK_TRACTOR
+            - MIXER
+            - CRANE_TRUCK
+        isDeleted:
+          type: boolean
+        createdDateTimeUtc:
+          type: string
+          format: date-time
+        updatedDateTimeUtc:
+          type: string
+          format: date-time
+    GearboxLookupResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        carBrandId:
+          type: string
+          format: uuid
+        code:
+          type: string
+        type:
+          type: string
+          enum:
+            - MANUAL_TRANSMISSION
+            - AUTOMATIC_TRANSMISSION
+            - DUAL_CLUTCH_TRANSMISSION
+            - AUTOMATED_MANUAL_TRANSMISSION
+            - CVT
+            - SEMI_AUTOMATIC
+            - PLANETARY_GEAR
+            - REDUCTION_GEAR
+            - DIRECT_DRIVE
+        stages:
+          type: integer
+          format: int32
+        isDeleted:
+          type: boolean
+    GearboxDetailsResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        carBrandId:
+          type: string
+          format: uuid
+        code:
+          type: string
+        type:
+          type: string
+          enum:
+            - MANUAL_TRANSMISSION
+            - AUTOMATIC_TRANSMISSION
+            - DUAL_CLUTCH_TRANSMISSION
+            - AUTOMATED_MANUAL_TRANSMISSION
+            - CVT
+            - SEMI_AUTOMATIC
+            - PLANETARY_GEAR
+            - REDUCTION_GEAR
+            - DIRECT_DRIVE
+        stages:
+          type: integer
+          format: int32
+        isDeleted:
+          type: boolean
+        createdDateTimeUtc:
+          type: string
+          format: date-time
+        updatedDateTimeUtc:
+          type: string
+          format: date-time
+    EngineLookupResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        carBrandId:
+          type: string
+          format: uuid
+        code:
+          type: string
+        capacity:
+          type: number
+        fuelType:
+          type: string
+          enum:
+            - PETROL
+            - DIESEL
+            - HYBRID
+            - ELECTRIC
+            - LPG
+        fuelInjectionSystem:
+          type: string
+          enum:
+            - DIRECT_INJECTION
+            - INTAKE_MANIFOLD_INJECTION_CARBURETTOR
+            - MULTI_POINT_INJECTION
+            - SINGLE_POINT_INJECTION
+            - CARBURETTOR
+            - DUAL_INJECTION
+            - COMMON_RAIL
+            - UNIT_INJECTOR
+            - UNIT_PUMP
+            - PRECHAMBER
+            - SWIRL_CHAMBER
+            - DISTRIBUTOR_INJECTION_PUMP
+            - IN_LINE_INJECTION_PUMP
+        isDeleted:
+          type: boolean
+    EngineDetailsResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        carBrandId:
+          type: string
+          format: uuid
+        code:
+          type: string
+        capacity:
+          type: number
+        fuelType:
+          type: string
+          enum:
+            - PETROL
+            - DIESEL
+            - HYBRID
+            - ELECTRIC
+            - LPG
+        fuelInjectionSystem:
+          type: string
+          enum:
+            - DIRECT_INJECTION
+            - INTAKE_MANIFOLD_INJECTION_CARBURETTOR
+            - MULTI_POINT_INJECTION
+            - SINGLE_POINT_INJECTION
+            - CARBURETTOR
+            - DUAL_INJECTION
+            - COMMON_RAIL
+            - UNIT_INJECTOR
+            - UNIT_PUMP
+            - PRECHAMBER
+            - SWIRL_CHAMBER
+            - DISTRIBUTOR_INJECTION_PUMP
+            - IN_LINE_INJECTION_PUMP
+        isDeleted:
+          type: boolean
+        createdDateTimeUtc:
+          type: string
+          format: date-time
+        updatedDateTimeUtc:
+          type: string
+          format: date-time
+    CarBrandLookupResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        isDeleted:
+          type: boolean
+    CarBrandDetailsResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        isDeleted:
+          type: boolean
+        createdDateTimeUtc:
+          type: string
+          format: date-time
+        updatedDateTimeUtc:
+          type: string
+          format: date-time
+    BrandModelLookupResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        carBrandId:
+          type: string
+          format: uuid
+        name:
+          type: string
+        isDeleted:
+          type: boolean
+    BrandModelDetailsResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        carBrandId:
+          type: string
+          format: uuid
+        name:
+          type: string
+        isDeleted:
+          type: boolean
+        createdDateTimeUtc:
+          type: string
+          format: date-time
+        updatedDateTimeUtc:
+          type: string
+          format: date-time

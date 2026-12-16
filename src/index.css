@@ -1,0 +1,334 @@
+/* Дизайн-токены, база и анимации переходов.
+   Палитра и ритм — в духе opencode.ai: почти монохромная серая шкала с волосяными
+   линиями, один синий акцент, Inter для текста и моно-шрифт для «служебной» типографики */
+
+:root {
+  color-scheme: light;
+  --font-sans:
+    'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --bg: #fbfbfb;
+  --surface: #ffffff;
+  --surface-2: #f5f5f5;
+  --surface-3: #eeeeee;
+  --surface-4: #e0e0e0;
+  --border: #e0e0e0;
+  --border-strong: #d2d2d2;
+  --text: #161616;
+  --text-body: #5c5c5c;
+  --text-muted: #6b6b6b;
+  --text-faint: #888888;
+
+  --accent: #3b5cf6;
+  --accent-hover: #2f49d8;
+  --accent-active: #273db5;
+  --accent-soft: rgba(59, 92, 246, 0.08);
+  --accent-border: rgba(59, 92, 246, 0.4);
+  --on-accent: #ffffff;
+
+  --success: #239f50;
+  --success-soft: rgba(35, 159, 80, 0.1);
+  --warn: #b8730a;
+  --warn-soft: rgba(235, 152, 10, 0.13);
+  --danger: #db2424;
+  --danger-hover: #b81c1c;
+  --danger-soft: rgba(219, 36, 36, 0.08);
+
+  --ring: 0 0 0 2px var(--accent);
+  --ring-danger: 0 0 0 2px var(--danger);
+  --shadow-sm: 0 0 0 1px rgba(0, 0, 0, 0.06);
+  --shadow-md:
+    0 0 0 1px rgba(0, 0, 0, 0.1), 0 1px 1px rgba(0, 0, 0, 0.04),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06), 0 6px 12px -4px rgba(0, 0, 0, 0.08);
+  --shadow-lg:
+    0 0 0 1px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06),
+    0 18px 44px -12px rgba(0, 0, 0, 0.24);
+  --backdrop: rgba(0, 0, 0, 0.42);
+
+  --radius-sm: 3px;
+  --radius: 5px;
+  --radius-lg: 8px;
+
+  --duration-fast: 120ms;
+  --duration: 150ms;
+  --duration-exit: 100ms;
+  --duration-enter: 160ms;
+  --duration-move: 200ms;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --sidebar-width: 236px;
+  --topbar-height: 48px;
+  --font-size: 14px;
+  --fs-micro: 11px;
+  --fs-meta: 12px;
+  --fs-small: 13px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0c0c0c;
+  --surface: #161616;
+  --surface-2: #1a1a1a;
+  --surface-3: #242424;
+  --surface-4: #2e2e2e;
+  --border: #2e2e2e;
+  --border-strong: #4b4b4b;
+  --text: #fafafa;
+  --text-body: #aeaeae;
+  --text-muted: #8f8f8f;
+  --text-faint: #6a6a6a;
+
+  --accent: #4f8bff;
+  --accent-hover: #6f9fff;
+  --accent-active: #3f7be6;
+  --accent-soft: rgba(79, 139, 255, 0.14);
+  --accent-border: rgba(79, 139, 255, 0.45);
+  --on-accent: #ffffff;
+
+  --success: #54d483;
+  --success-soft: rgba(84, 212, 131, 0.12);
+  --warn: #f4b434;
+  --warn-soft: rgba(244, 180, 52, 0.12);
+  --danger: #ed5a5a;
+  --danger-hover: #ff7373;
+  --danger-soft: rgba(237, 90, 90, 0.12);
+
+  --shadow-sm: 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-md:
+    0 0 0 1px rgba(255, 255, 255, 0.1), 0 1px 1px rgba(0, 0, 0, 0.3),
+    0 2px 4px -1px rgba(0, 0, 0, 0.35), 0 6px 12px -4px rgba(0, 0, 0, 0.45);
+  --shadow-lg:
+    0 0 0 1px rgba(255, 255, 255, 0.1), 0 2px 4px rgba(0, 0, 0, 0.4),
+    0 18px 44px -12px rgba(0, 0, 0, 0.7);
+  --backdrop: rgba(0, 0, 0, 0.62);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+html {
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Резиновая прокрутка страницы отключается только для мыши: на тач-устройствах
+   она нужна для pull-to-refresh и жестов навигации */
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  font: var(--font-size)/1.5 var(--font-sans);
+  font-feature-settings: 'cv11', 'ss01';
+  color: var(--text-body);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-synthesis: none;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color var(--duration) var(--ease);
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+code,
+kbd,
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+/* Фокус: кольцо 2px цветом акцента — как у кнопок opencode */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+/* Хром приложения (сайдбар, шапка) не участвует в анимации — живёт своей жизнью */
+::view-transition-old(root) {
+  display: none;
+}
+::view-transition-new(root) {
+  animation: none;
+}
+
+/* Направленная навигация по иерархии: список → карточка */
+::view-transition-old(.nav-forward) {
+  --slide-offset: -16px;
+  animation:
+    var(--duration-exit) ease-in both fade reverse,
+    var(--duration-move) var(--ease) both slide reverse;
+}
+::view-transition-new(.nav-forward) {
+  --slide-offset: 16px;
+  animation:
+    var(--duration-enter) ease-out var(--duration-exit) both fade,
+    var(--duration-move) var(--ease) both slide;
+}
+::view-transition-old(.nav-back) {
+  --slide-offset: 16px;
+  animation:
+    var(--duration-exit) ease-in both fade reverse,
+    var(--duration-move) var(--ease) both slide reverse;
+}
+::view-transition-new(.nav-back) {
+  --slide-offset: -16px;
+  animation:
+    var(--duration-enter) ease-out var(--duration-exit) both fade,
+    var(--duration-move) var(--ease) both slide;
+}
+
+/* Боковая навигация (между разделами) — мягкое проявление снизу, как page-in */
+::view-transition-old(.fade-out) {
+  animation: var(--duration-exit) ease-in fade reverse;
+}
+::view-transition-new(.fade-in) {
+  animation:
+    var(--duration-enter) var(--ease) var(--duration-exit) both fade,
+    var(--duration-enter) var(--ease) var(--duration-exit) both rise;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    translate: 0 6px;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes slide {
+  from {
+    translate: var(--slide-offset) 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
