@@ -1,162 +1,80 @@
-// Типы API — по openapi.yaml (Productization Management API).
-// Enum-значения объявлены здесь же; литеральные типы выводятся из списков
+// Типы API каталога «Автомобили» — по openapi.yaml (Productization Management API).
+// Enums и типы иерархии автомобилей лежат в domain/vehicle и реэкспортируются здесь
 
-export const BODY_TYPES = [
-  ['SALOON', 'Седан'],
-  ['HATCHBACK', 'Хэтчбек'],
-  ['ESTATE', 'Универсал'],
-  ['COUPE', 'Купе'],
-  ['CONVERTIBLE', 'Кабриолет'],
-  ['SUV', 'Внедорожник'],
-  ['CLOSED_OFF_ROAD_VEHICLE', 'Внедорожник закрытый'],
-  ['OPEN_OFF_ROAD_VEHICLE', 'Внедорожник открытый'],
-  ['MPV', 'Минивэн'],
-  ['TARGA', 'Тарга'],
-  ['ROADSTER', 'Родстер'],
-  ['FASTBACK', 'Фастбэк'],
-  ['VAN', 'Фургон'],
-  ['BOX', 'Кузов-бокс'],
-  ['BOX_BODY_ESTATE', 'Универсал с кузовом-бокс'],
-  ['BUS', 'Автобус'],
-  ['PLATFORM_CHASSIS', 'Шасси (платформа)'],
-  ['PICKUP', 'Пикап'],
-  ['DUMP_TRUCK', 'Самосвал'],
-  ['TRUCK_TRACTOR', 'Седельный тягач'],
-  ['MIXER', 'Бетоносмеситель'],
-  ['CRANE_TRUCK', 'Автокран'],
-] as const
+import type { CursorPage, DetailsBase, LookupBase } from '../../../catalog/api/types'
+import type {
+  BodyType,
+  FuelInjectionSystem,
+  FuelType,
+  GearboxType,
+  WheelDrive,
+  WheelPosition,
+} from '../../../domain/vehicle/enums'
+import type {
+  BrandModelDetails,
+  BrandModelListParams,
+  BrandModelLookup,
+  CarBrandDetails,
+  CarBrandLookup,
+  GenerationBodyDetails,
+  GenerationBodyListParams,
+  GenerationBodyLookup,
+  ListParams,
+  ModelGenerationDetails,
+  ModelGenerationListParams,
+  ModelGenerationLookup,
+  VehicleDetails,
+  VehicleListParams,
+  VehicleLookup,
+  VehicleSpecDetails,
+  VehicleSpecListParams,
+  VehicleSpecLookup,
+} from '../../../domain/vehicle/types'
 
-export const GEARBOX_TYPES = [
-  ['MANUAL_TRANSMISSION', 'Механическая'],
-  ['AUTOMATIC_TRANSMISSION', 'Автоматическая'],
-  ['DUAL_CLUTCH_TRANSMISSION', 'Робот (два сцепления)'],
-  ['AUTOMATED_MANUAL_TRANSMISSION', 'Роботизированная'],
-  ['CVT', 'Вариатор'],
-  ['SEMI_AUTOMATIC', 'Полуавтоматическая'],
-  ['PLANETARY_GEAR', 'Планетарная'],
-  ['REDUCTION_GEAR', 'Понижающая'],
-  ['DIRECT_DRIVE', 'Прямая передача'],
-] as const
+export type { CursorPage, DetailsBase, IdResponse, LookupBase } from '../../../catalog/api/types'
+export {
+  BODY_TYPES,
+  ENUMS,
+  FUEL_INJECTION_SYSTEMS,
+  FUEL_TYPES,
+  GEARBOX_TYPES,
+  WHEEL_DRIVES,
+  WHEEL_POSITIONS,
+  enumLabel,
+  enumOptions,
+} from '../../../domain/vehicle/enums'
+export type {
+  BodyType,
+  EnumKind,
+  EnumValue,
+  FuelInjectionSystem,
+  FuelType,
+  GearboxType,
+  WheelDrive,
+  WheelPosition,
+} from '../../../domain/vehicle/enums'
+export type {
+  BrandModelDetails,
+  BrandModelListParams,
+  BrandModelLookup,
+  CarBrandDetails,
+  CarBrandLookup,
+  GenerationBodyDetails,
+  GenerationBodyListParams,
+  GenerationBodyLookup,
+  ListParams,
+  ModelGenerationDetails,
+  ModelGenerationListParams,
+  ModelGenerationLookup,
+  VehicleDetails,
+  VehicleListParams,
+  VehicleLookup,
+  VehicleSpecDetails,
+  VehicleSpecListParams,
+  VehicleSpecLookup,
+} from '../../../domain/vehicle/types'
 
-export const FUEL_TYPES = [
-  ['PETROL', 'Бензин'],
-  ['DIESEL', 'Дизель'],
-  ['HYBRID', 'Гибрид'],
-  ['ELECTRIC', 'Электро'],
-  ['LPG', 'Газ (LPG)'],
-] as const
-
-export const FUEL_INJECTION_SYSTEMS = [
-  ['DIRECT_INJECTION', 'Непосредственный впрыск'],
-  ['INTAKE_MANIFOLD_INJECTION_CARBURETTOR', 'Впрыск во впускной коллектор / карбюратор'],
-  ['MULTI_POINT_INJECTION', 'Распределённый впрыск (MPI)'],
-  ['SINGLE_POINT_INJECTION', 'Моновпрыск (SPI)'],
-  ['CARBURETTOR', 'Карбюратор'],
-  ['DUAL_INJECTION', 'Комбинированный впрыск'],
-  ['COMMON_RAIL', 'Common Rail'],
-  ['UNIT_INJECTOR', 'Насос-форсунка'],
-  ['UNIT_PUMP', 'Насос-форсунка с ТНВД (Unit Pump)'],
-  ['PRECHAMBER', 'Предкамерная'],
-  ['SWIRL_CHAMBER', 'Вихрекамерная'],
-  ['DISTRIBUTOR_INJECTION_PUMP', 'ТНВД распределительного типа'],
-  ['IN_LINE_INJECTION_PUMP', 'Рядный ТНВД'],
-] as const
-
-export const WHEEL_DRIVES = [
-  ['FWD', 'Передний (FWD)'],
-  ['RWD', 'Задний (RWD)'],
-  ['AWD', 'Полный (AWD)'],
-] as const
-
-export const WHEEL_POSITIONS = [
-  ['LEFT', 'Левый руль'],
-  ['RIGHT', 'Правый руль'],
-] as const
-
-export const ENUMS = {
-  bodyType: BODY_TYPES,
-  gearboxType: GEARBOX_TYPES,
-  fuelType: FUEL_TYPES,
-  fuelInjectionSystem: FUEL_INJECTION_SYSTEMS,
-  wheelDrive: WHEEL_DRIVES,
-  wheelPosition: WHEEL_POSITIONS,
-} as const
-
-export type EnumKind = keyof typeof ENUMS
-export type EnumValue<K extends EnumKind> = (typeof ENUMS)[K][number][0]
-
-export type BodyType = EnumValue<'bodyType'>
-export type GearboxType = EnumValue<'gearboxType'>
-export type FuelType = EnumValue<'fuelType'>
-export type FuelInjectionSystem = EnumValue<'fuelInjectionSystem'>
-export type WheelDrive = EnumValue<'wheelDrive'>
-export type WheelPosition = EnumValue<'wheelPosition'>
-
-const LABELS: Record<EnumKind, ReadonlyMap<string, string>> = Object.fromEntries(
-  (Object.entries(ENUMS) as [EnumKind, readonly (readonly [string, string])[]][]).map(([kind, entries]) => [
-    kind,
-    new Map(entries),
-  ]),
-) as unknown as Record<EnumKind, ReadonlyMap<string, string>>
-
-export function enumLabel(kind: EnumKind, value: string | null | undefined): string {
-  if (!value) return '—'
-  return LABELS[kind]?.get(value) ?? value
-}
-
-export function enumOptions<K extends EnumKind>(kind: K): { value: EnumValue<K>; label: string }[] {
-  return (ENUMS[kind] as readonly (readonly [EnumValue<K>, string])[]).map(([value, label]) => ({ value, label }))
-}
-
-// --- Схемы ответов ---
-
-export interface LookupBase {
-  id: string
-  isDeleted: boolean
-}
-
-export interface DetailsBase {
-  createdDateTimeUtc: string
-  updatedDateTimeUtc: string
-}
-
-export interface CarBrandLookup extends LookupBase {
-  name: string
-}
-
-export interface CarBrandDetails extends CarBrandLookup, DetailsBase {}
-
-export interface BrandModelLookup extends LookupBase {
-  carBrandId: string
-  name: string
-}
-
-export interface BrandModelDetails extends BrandModelLookup, DetailsBase {}
-
-export interface ModelGenerationLookup extends LookupBase {
-  brandModelId: string
-  name: string
-  startYear?: number | null
-  endYear?: number | null
-  isRestyling: boolean
-}
-
-export interface ModelGenerationDetails extends ModelGenerationLookup, DetailsBase {}
-
-export interface GenerationBodyLookup extends LookupBase {
-  modelGenerationId: string
-  code: string
-  bodyType: BodyType
-}
-
-export interface GenerationBodyDetails extends GenerationBodyLookup, DetailsBase {}
-
-export interface VehicleSpecLookup extends LookupBase {
-  generationBodyId: string
-  wheelPosition: WheelPosition
-}
-
-export interface VehicleSpecDetails extends VehicleSpecLookup, DetailsBase {}
+// --- Схемы ответов: агрегаты и силовые агрегаты ---
 
 export interface EngineLookup extends LookupBase {
   carBrandId: string
@@ -184,41 +102,6 @@ export interface PowerTrainLookup extends LookupBase {
 }
 
 export interface PowerTrainDetails extends PowerTrainLookup, DetailsBase {}
-
-export interface VehicleLookup extends LookupBase {
-  carBrandId: string
-  carBrandName: string
-  brandModelId: string
-  brandModelName: string
-  modelGenerationId: string
-  modelGenerationName: string
-  generationBodyId: string
-  generationBodyCode: string
-  generationBodyType: BodyType
-  vehicleSpecId: string
-  vehicleSpecWheelPosition: WheelPosition
-  engineId: string
-  engineCode: string
-  engineCapacity: number
-  engineFuelType: FuelType
-  gearboxId: string
-  gearboxCode: string
-  gearboxType: GearboxType
-  powerTrainId: string
-  powerTrainWheelDrive: WheelDrive
-}
-
-export interface VehicleDetails extends VehicleLookup, DetailsBase {}
-
-export interface CursorPage<T> {
-  items: T[]
-  nextCursor: string | null
-  hasNext: boolean
-}
-
-export interface IdResponse {
-  id: string
-}
 
 // --- Тела запросов ---
 
@@ -276,28 +159,7 @@ export interface CreateVehicleRequest {
   powerTrainId: string
 }
 
-// --- Параметры списков (обязательные по API поля помечены; хуки следят за ними через enabled) ---
-
-export interface ListParams {
-  includeDeleted?: boolean
-  prefix?: string
-}
-
-export interface BrandModelListParams extends ListParams {
-  carBrandId?: string
-}
-
-export interface ModelGenerationListParams extends ListParams {
-  brandModelId?: string
-}
-
-export interface GenerationBodyListParams extends ListParams {
-  modelGenerationId?: string
-}
-
-export interface VehicleSpecListParams extends ListParams {
-  generationBodyId?: string
-}
+// --- Параметры списков агрегатов ---
 
 export interface EngineListParams extends ListParams {
   carBrandId?: string
@@ -310,19 +172,6 @@ export interface GearboxListParams extends ListParams {
 export interface PowerTrainListParams extends ListParams {
   engineId?: string
   gearboxId?: string
-}
-
-export interface VehicleListParams extends ListParams {
-  carBrandId?: string
-  brandModelId?: string
-  modelGenerationId?: string
-  generationBodyId?: string
-  engineId?: string
-  gearboxId?: string
-  wheelDrive?: WheelDrive
-  q?: string
-  cursor?: string
-  size?: number
 }
 
 // --- Форма каждого ресурса: lookup-элемент, карточка, тело создания, параметры и результат списка ---

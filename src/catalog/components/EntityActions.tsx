@@ -1,24 +1,19 @@
 import type { ReactNode } from 'react'
-import { RESOURCES } from '../api/resources'
-import type { Lookup, ResourceKey } from '../api/types'
-import { IconButton } from '../../../components/ui/Button'
+import { IconButton } from '../../components/ui/Button'
+import type { LookupBase } from '../api/types'
+import { entityTarget } from './useEntityActions'
 import type { EntityActionsApi } from './useEntityActions'
 
-function targetName<K extends ResourceKey>(resource: K, item: Lookup<K>): string {
-  const name = RESOURCES[resource].title(item)
-  return name ? `«${name}»` : RESOURCES[resource].one.toLowerCase()
-}
-
-export interface EntityActionsProps<K extends ResourceKey> {
-  item: Lookup<K>
-  actions: EntityActionsApi<K>
+export interface EntityActionsProps<L extends LookupBase> {
+  item: L
+  actions: EntityActionsApi<L>
   extra?: ReactNode
 }
 
 // Действия над строкой: изменить (если передан onEdit), удалить или восстановить
-export function EntityActions<K extends ResourceKey>({ item, actions, extra }: EntityActionsProps<K>) {
+export function EntityActions<L extends LookupBase>({ item, actions, extra }: EntityActionsProps<L>) {
   const pending = actions.isPending(item.id)
-  const target = targetName(actions.resource, item)
+  const target = entityTarget(actions, item)
   return (
     <span className="inline">
       {extra}

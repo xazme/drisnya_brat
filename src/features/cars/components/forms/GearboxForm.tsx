@@ -5,11 +5,11 @@ import { enumLabel, enumOptions } from '../../api/types'
 import type { CarBrandLookup, GearboxLookup, GearboxType } from '../../api/types'
 import { useFormState } from '../../../../lib/useForm'
 import { focusFirstError, isEmpty, required, validate } from '../../../../lib/validate'
-import { BrandSelect } from '../selects'
+import { BrandSelect } from '../../../../domain/vehicle/components/hierarchySelects'
 import { Field, FieldRow } from '../../../../components/ui/Field'
 import { Input } from '../../../../components/ui/Input'
 import { Select } from '../../../../components/ui/Select'
-import { FormDialog } from './FormDialog'
+import { FormDialog } from '../../../../components/ui/FormDialog'
 
 const stagesRule = (value: unknown): string | undefined => {
   if (isEmpty(value)) return 'Укажите число ступеней'

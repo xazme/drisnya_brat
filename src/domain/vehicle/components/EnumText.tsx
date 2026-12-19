@@ -1,7 +1,7 @@
 import { cx } from '../../../lib/cx'
 import { DASH } from '../../../lib/format'
-import { enumLabel } from '../api/types'
-import type { EnumKind } from '../api/types'
+import { enumLabel } from '../enums'
+import type { EnumKind } from '../enums'
 
 export interface EnumTextProps {
   kind: EnumKind

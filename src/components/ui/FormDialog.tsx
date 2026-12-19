@@ -1,8 +1,8 @@
 import type { FormEvent, ReactNode } from 'react'
-import { Dialog, DialogBody, DialogFooter, DialogHeader } from '../../../../components/ui/Dialog'
-import type { DialogSize } from '../../../../components/ui/Dialog'
-import { Alert } from '../../../../components/ui/Alert'
-import { Button } from '../../../../components/ui/Button'
+import { Button } from './Button'
+import { Alert } from './Alert'
+import { Dialog, DialogBody, DialogFooter, DialogHeader } from './Dialog'
+import type { DialogSize } from './Dialog'
 
 export interface FormDialogProps {
   title: string
@@ -17,6 +17,7 @@ export interface FormDialogProps {
   children: ReactNode
 }
 
+// Общая обёртка диалога с формой: заголовок, тело, ошибка и кнопки
 export function FormDialog({
   title,
   description,

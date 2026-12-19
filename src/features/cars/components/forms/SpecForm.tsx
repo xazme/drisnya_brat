@@ -5,7 +5,7 @@ import type { GenerationBodyLookup, VehicleSpecLookup, WheelPosition } from '../
 import { useFormState } from '../../../../lib/useForm'
 import { focusFirstError, required, validate } from '../../../../lib/validate'
 import { RadioGroup } from '../../../../components/ui/RadioGroup'
-import { FormDialog } from './FormDialog'
+import { FormDialog } from '../../../../components/ui/FormDialog'
 
 interface Values extends Record<string, unknown> {
   wheelPosition: WheelPosition | ''

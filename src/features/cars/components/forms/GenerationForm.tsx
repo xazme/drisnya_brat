@@ -7,7 +7,7 @@ import { focusFirstError, integer, isEmpty, max, min, required, validate } from 
 import { Field, FieldRow } from '../../../../components/ui/Field'
 import { Input } from '../../../../components/ui/Input'
 import { Switch } from '../../../../components/ui/Switch'
-import { FormDialog } from './FormDialog'
+import { FormDialog } from '../../../../components/ui/FormDialog'
 import { formatYears } from '../../../../lib/format'
 
 const THIS_YEAR = new Date().getFullYear()

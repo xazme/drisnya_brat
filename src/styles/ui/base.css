@@ -1,0 +1,46 @@
+/* UI-примитивы: плоские поверхности с волосяными линиями, моно-типографика для меток */
+
+/* Иконки и спиннер */
+.icon {
+  flex: none;
+  display: inline-block;
+  vertical-align: -0.15em;
+}
+
+.spinner {
+  display: inline-block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+.spinner--sm {
+  width: 12px;
+  height: 12px;
+}
+.spinner--lg {
+  width: 28px;
+  height: 28px;
+  border-width: 3px;
+}
+
+/* Скелетон */
+.skeleton {
+  display: block;
+  height: 14px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--surface-2) 0%, var(--surface-3) 50%, var(--surface-2) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+.skeleton--sm {
+  height: 10px;
+}
+.skeleton--inline {
+  display: inline-block;
+  width: 80px;
+  vertical-align: middle;
+}

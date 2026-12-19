@@ -1,4 +1,4 @@
-import { Link } from '../../app/Router'
+import { Link } from '../../core/router/Router'
 import { cx } from '../../lib/cx'
 
 export interface TabItem {

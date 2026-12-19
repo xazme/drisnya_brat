@@ -1,23 +1,17 @@
 import type { ReactNode } from 'react'
-import { Link } from '../../../../app/Router'
+import { Link } from '../../../../core/router/Router'
 import { DataTable } from '../../../../components/ui/DataTable'
 import type { DataColumn } from '../../../../components/ui/DataTable'
+import type { TableQueries } from '../../../../components/ui/DataTable'
 import { EmptyState } from '../../../../components/ui/EmptyState'
-import { EntityActions } from '../EntityActions'
+import { EntityActions } from '../../../../catalog/components/EntityActions'
 import { StatusBadge } from '../StatusBadge'
 import type { EntityActionsApi } from '../useEntityActions'
 import type { BrandModelLookup } from '../../api/types'
 
-export interface TableQueries {
-  isLoading?: boolean
-  isFetching?: boolean
-  error?: Error | null
-  onRetry?: () => void
-}
-
 export interface ModelsTableProps extends TableQueries {
   items: readonly BrandModelLookup[] | undefined
-  actions: EntityActionsApi<'brand-models'>
+  actions: EntityActionsApi<BrandModelLookup>
   onOpen?: (item: BrandModelLookup) => void
   onCreate?: ReactNode
 }

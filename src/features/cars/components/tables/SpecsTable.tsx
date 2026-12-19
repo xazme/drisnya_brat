@@ -2,16 +2,16 @@ import type { ReactNode } from 'react'
 import { DataTable } from '../../../../components/ui/DataTable'
 import type { DataColumn } from '../../../../components/ui/DataTable'
 import { EmptyState } from '../../../../components/ui/EmptyState'
-import { EntityActions } from '../EntityActions'
-import { EnumText } from '../EnumText'
+import { EntityActions } from '../../../../catalog/components/EntityActions'
+import { EnumText } from '../../../../domain/vehicle/components/EnumText'
 import { StatusBadge } from '../StatusBadge'
 import type { EntityActionsApi } from '../useEntityActions'
 import type { VehicleSpecLookup } from '../../api/types'
-import type { TableQueries } from './ModelsTable'
+import type { TableQueries } from '../../../../components/ui/DataTable'
 
 export interface SpecsTableProps extends TableQueries {
   items: readonly VehicleSpecLookup[] | undefined
-  actions: EntityActionsApi<'vehicle-specs'>
+  actions: EntityActionsApi<VehicleSpecLookup>
   onCreate?: ReactNode
 }
 

@@ -2,18 +2,18 @@ import type { ReactNode } from 'react'
 import { DataTable } from '../../../../components/ui/DataTable'
 import type { DataColumn } from '../../../../components/ui/DataTable'
 import { EmptyState } from '../../../../components/ui/EmptyState'
-import { EntityActions } from '../EntityActions'
-import { EnumText } from '../EnumText'
+import { EntityActions } from '../../../../catalog/components/EntityActions'
+import { EnumText } from '../../../../domain/vehicle/components/EnumText'
 import { StatusBadge } from '../StatusBadge'
 import type { EntityActionsApi } from '../useEntityActions'
 import type { GearboxLookup } from '../../api/types'
 import { BrandLink } from '../BrandLink'
 import { useBrandNames } from '../useBrandNames'
-import type { TableQueries } from './ModelsTable'
+import type { TableQueries } from '../../../../components/ui/DataTable'
 
 export interface GearboxesTableProps extends TableQueries {
   items: readonly GearboxLookup[] | undefined
-  actions: EntityActionsApi<'gearboxes'>
+  actions: EntityActionsApi<GearboxLookup>
   showBrand?: boolean
   onCreate?: ReactNode
 }

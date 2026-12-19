@@ -1,19 +1,19 @@
 import type { ReactNode } from 'react'
-import { Link } from '../../../../app/Router'
+import { Link } from '../../../../core/router/Router'
 import { DataTable } from '../../../../components/ui/DataTable'
 import type { DataColumn } from '../../../../components/ui/DataTable'
 import { EmptyState } from '../../../../components/ui/EmptyState'
 import { Badge } from '../../../../components/ui/Badge'
-import { EntityActions } from '../EntityActions'
+import { EntityActions } from '../../../../catalog/components/EntityActions'
 import { StatusBadge } from '../StatusBadge'
 import type { EntityActionsApi } from '../useEntityActions'
 import { DASH, formatYears } from '../../../../lib/format'
 import type { ModelGenerationLookup } from '../../api/types'
-import type { TableQueries } from './ModelsTable'
+import type { TableQueries } from '../../../../components/ui/DataTable'
 
 export interface GenerationsTableProps extends TableQueries {
   items: readonly ModelGenerationLookup[] | undefined
-  actions: EntityActionsApi<'model-generations'>
+  actions: EntityActionsApi<ModelGenerationLookup>
   onOpen?: (item: ModelGenerationLookup) => void
   onCreate?: ReactNode
 }

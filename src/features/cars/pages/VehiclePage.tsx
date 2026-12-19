@@ -1,32 +1,25 @@
-import { Link } from '../../../app/Router'
-import { usePageTitle, useParams, useRouter } from '../../../app/routing'
+import { Fragment } from 'react'
+import { Link } from '../../../core/router/Router'
+import { usePageTitle, useParams, useRouter } from '../../../core/router/routing'
+import type { VehicleDetailSection } from '../../../catalog/types'
 import { useVehicle } from '../api/queries'
 import type { VehicleDetails } from '../api/types'
-import { DeleteButton } from '../components/DeleteButton'
-import { EnumText } from '../components/EnumText'
+import { DeleteButton } from '../../../catalog/components/DeleteButton'
+import { EnumText } from '../../../domain/vehicle/components/EnumText'
 import { StatusBadge } from '../components/StatusBadge'
 import { useEntityActions } from '../components/useEntityActions'
 import { Button } from '../../../components/ui/Button'
 import { Code } from '../../../components/ui/Badge'
+import { DetailList, DetailRow } from '../../../components/ui/DetailList'
 import { ErrorBlock } from '../../../components/ui/Alert'
 import { PageHeader } from '../../../components/ui/PageHeader'
 import type { Crumb } from '../../../components/ui/Breadcrumbs'
 import { DASH, formatCapacity, formatDateTime } from '../../../lib/format'
-import type { ReactNode } from 'react'
 import { paths } from '../paths'
-
-function Row({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <>
-      <dt>{label}</dt>
-      <dd>{children}</dd>
-    </>
-  )
-}
 
 // Карточка автомобиля: вся цепочка связей и служебные данные. Изменять автомобиль
 // нельзя (API не предоставляет операций) — только удалить или восстановить
-export default function VehiclePage() {
+export default function VehiclePage({ sections = [] }: { sections?: readonly VehicleDetailSection[] }) {
   const { vehicleId } = useParams()
   const { navigate } = useRouter()
   const vehicle = useVehicle(vehicleId)
@@ -91,50 +84,54 @@ export default function VehiclePage() {
               </span>
             </div>
             <div className="card__body">
-              <dl className="dl">
-                <Row label="Марка">
+              <DetailList>
+                <DetailRow label="Марка">
                   <Link to={paths.brand(v.carBrandId)}>{v.carBrandName || DASH}</Link>
-                </Row>
-                <Row label="Модель">
+                </DetailRow>
+                <DetailRow label="Модель">
                   <Link to={paths.model(v.brandModelId)}>{v.brandModelName || DASH}</Link>
-                </Row>
-                <Row label="Поколение">
+                </DetailRow>
+                <DetailRow label="Поколение">
                   <Link to={paths.generation(v.modelGenerationId)}>{v.modelGenerationName || DASH}</Link>
-                </Row>
-                <Row label="Кузов">
+                </DetailRow>
+                <DetailRow label="Кузов">
                   <Link to={paths.body(v.generationBodyId)}>
                     <span className="mono">{v.generationBodyCode}</span>
                   </Link>{' '}
                   · <EnumText kind="bodyType" value={v.generationBodyType} />
-                </Row>
-                <Row label="Спецификация">
+                </DetailRow>
+                <DetailRow label="Спецификация">
                   <Link to={paths.body(v.generationBodyId)}>
                     <EnumText kind="wheelPosition" value={v.vehicleSpecWheelPosition} />
                   </Link>
-                </Row>
-                <Row label="Силовой агрегат">
+                </DetailRow>
+                <DetailRow label="Силовой агрегат">
                   <Link to={paths.powerTrains({ engineId: v.engineId, gearboxId: v.gearboxId })} title="Открыть силовой агрегат в списке">
                     <EnumText kind="wheelDrive" value={v.powerTrainWheelDrive} />
                   </Link>
-                </Row>
-                <Row label="Двигатель">
+                </DetailRow>
+                <DetailRow label="Двигатель">
                   <Link to={paths.engines({ carBrandId: v.carBrandId, q: v.engineCode })}>
                     <span className="mono">{v.engineCode}</span>
                   </Link>{' '}
                   · {formatCapacity(v.engineCapacity)} · <EnumText kind="fuelType" value={v.engineFuelType} />
-                </Row>
-                <Row label="Коробка передач">
+                </DetailRow>
+                <DetailRow label="Коробка передач">
                   <Link to={paths.gearboxes({ carBrandId: v.carBrandId, q: v.gearboxCode })}>
                     <span className="mono">{v.gearboxCode}</span>
                   </Link>{' '}
                   · <EnumText kind="gearboxType" value={v.gearboxType} />
-                </Row>
-                <Row label="Привод">
+                </DetailRow>
+                <DetailRow label="Привод">
                   <EnumText kind="wheelDrive" value={v.powerTrainWheelDrive} />
-                </Row>
-              </dl>
+                </DetailRow>
+              </DetailList>
             </div>
           </section>
+
+          {sections.map((section) => (
+            <Fragment key={section.id}>{section.render(v.id)}</Fragment>
+          ))}
 
           <section className="card" aria-labelledby="vehicle-meta">
             <div className="card__header">
@@ -143,16 +140,16 @@ export default function VehiclePage() {
               </h2>
             </div>
             <div className="card__body">
-              <dl className="dl">
-                <Row label="Идентификатор">
+              <DetailList>
+                <DetailRow label="Идентификатор">
                   <Code>{v.id}</Code>
-                </Row>
-                <Row label="Статус">
+                </DetailRow>
+                <DetailRow label="Статус">
                   <StatusBadge resource="vehicles" isDeleted={v.isDeleted} />
-                </Row>
-                <Row label="Создан">{formatDateTime(v.createdDateTimeUtc)}</Row>
-                <Row label="Обновлён">{formatDateTime(v.updatedDateTimeUtc)}</Row>
-              </dl>
+                </DetailRow>
+                <DetailRow label="Создан">{formatDateTime(v.createdDateTimeUtc)}</DetailRow>
+                <DetailRow label="Обновлён">{formatDateTime(v.updatedDateTimeUtc)}</DetailRow>
+              </DetailList>
             </div>
           </section>
         </div>

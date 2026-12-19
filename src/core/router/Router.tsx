@@ -2,7 +2,11 @@ import { addTransitionType, startTransition, useEffect, useMemo, useRef, useStat
 import type { ComponentPropsWithRef, MouseEvent, ReactNode } from 'react'
 import { matchPath, navType, RouterContext, RouteParamsContext, useRouter } from './routing'
 import type { RouteParams } from './routing'
-import type { RouteDefinition } from './catalogs'
+
+export interface RouteDefinition {
+  path: string
+  element: ReactNode
+}
 
 function readLocation() {
   return { pathname: window.location.pathname, search: window.location.search }

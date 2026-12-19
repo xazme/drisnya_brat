@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react'
-import { usePageTitle, useSearchParams } from '../../../app/routing'
-import { useBrands, useGearboxes } from '../api/queries'
+import { useState } from 'react'
+import { usePageTitle, useSearchParams } from '../../../core/router/routing'
+import { useGearboxes } from '../api/queries'
 import type { GearboxLookup } from '../api/types'
 import { GearboxForm } from '../components/forms/GearboxForm'
-import { BrandSelect } from '../components/selects'
+import { BrandSelect } from '../../../domain/vehicle/components/hierarchySelects'
+import { useBrandNames } from '../components/useBrandNames'
 import { GearboxesTable } from '../components/tables/GearboxesTable'
 import { Button } from '../../../components/ui/Button'
 import { Field } from '../../../components/ui/Field'
@@ -22,11 +23,10 @@ export default function GearboxesPage() {
   const [dialog, setDialog] = useState<{ item?: GearboxLookup } | null>(null)
   const hasFilters = Boolean(carBrandId || q || includeDeleted)
 
-  const brands = useBrands({ includeDeleted: true })
   const gearboxes = useGearboxes({ carBrandId: carBrandId || undefined, prefix: q || undefined, includeDeleted })
   const actions = useEntityActions('gearboxes', { onEdit: (item) => setDialog({ item }) })
 
-  const brandById = useMemo(() => new Map((brands.data ?? []).map((brand) => [brand.id, brand])), [brands.data])
+  const brandById = useBrandNames()
   const editBrand = dialog?.item ? brandById.get(dialog.item.carBrandId) : undefined
 
   return (

@@ -8,7 +8,7 @@ import { focusFirstError, required, validate } from '../../../../lib/validate'
 import { Field, FieldRow } from '../../../../components/ui/Field'
 import { Input } from '../../../../components/ui/Input'
 import { Select } from '../../../../components/ui/Select'
-import { FormDialog } from './FormDialog'
+import { FormDialog } from '../../../../components/ui/FormDialog'
 
 interface Values extends Record<string, unknown> {
   code: string

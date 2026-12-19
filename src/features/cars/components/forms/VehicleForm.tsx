@@ -4,18 +4,10 @@ import type { CreateResourceOptions } from '../../api/mutations'
 import type { IdResponse } from '../../api/types'
 import { useFormState } from '../../../../lib/useForm'
 import { focusFirstError, required, validate } from '../../../../lib/validate'
-import {
-  BodySelect,
-  BrandSelect,
-  EngineSelect,
-  GenerationSelect,
-  GearboxSelect,
-  ModelSelect,
-  PowerTrainSelect,
-  SpecSelect,
-} from '../selects'
+import { BodySelect, BrandSelect, GenerationSelect, ModelSelect } from '../../../../domain/vehicle/components/hierarchySelects'
+import { EngineSelect, GearboxSelect, PowerTrainSelect, SpecSelect } from '../powertrainSelects'
 import { Field, FieldRow } from '../../../../components/ui/Field'
-import { FormDialog } from './FormDialog'
+import { FormDialog } from '../../../../components/ui/FormDialog'
 
 interface Values extends Record<string, unknown> {
   carBrandId: string

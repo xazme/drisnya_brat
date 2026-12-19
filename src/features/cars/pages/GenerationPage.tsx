@@ -1,11 +1,11 @@
 import { useState } from 'react'
 
-import { usePageTitle, useParams, useRouter } from '../../../app/routing'
+import { usePageTitle, useParams, useRouter } from '../../../core/router/routing'
 import { useBrand, useBrandModel, useGenerationBodies, useModelGeneration } from '../api/queries'
 import type { GenerationBodyLookup, ModelGenerationLookup } from '../api/types'
 import { BodyForm } from '../components/forms/BodyForm'
 import { GenerationForm } from '../components/forms/GenerationForm'
-import { DeleteButton } from '../components/DeleteButton'
+import { DeleteButton } from '../../../catalog/components/DeleteButton'
 import { Badge } from '../../../components/ui/Badge'
 import { BodiesTable } from '../components/tables/BodiesTable'
 import { Button } from '../../../components/ui/Button'

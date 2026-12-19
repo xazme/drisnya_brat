@@ -1,5 +1,5 @@
-import { useTheme } from '../../app/theme'
-import type { ThemeMode } from '../../app/theme'
+import { useTheme } from '../../core/theme/theme'
+import type { ThemeMode } from '../../core/theme/theme'
 import { Icon } from './Icon'
 import type { IconName } from './Icon'
 

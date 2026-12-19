@@ -1,21 +1,21 @@
 import type { ReactNode } from 'react'
-import { Link } from '../../../../app/Router'
+import { Link } from '../../../../core/router/Router'
 import { DataTable } from '../../../../components/ui/DataTable'
 import type { DataColumn } from '../../../../components/ui/DataTable'
 import { EmptyState } from '../../../../components/ui/EmptyState'
-import { EntityActions } from '../EntityActions'
-import { EnumText } from '../EnumText'
+import { EntityActions } from '../../../../catalog/components/EntityActions'
+import { EnumText } from '../../../../domain/vehicle/components/EnumText'
 import { StatusBadge } from '../StatusBadge'
 import type { EntityActionsApi } from '../useEntityActions'
 import type { VehicleLookup } from '../../api/types'
 import { paths } from '../../paths'
 import { formatCapacity } from '../../../../lib/format'
-import type { TableQueries } from './ModelsTable'
+import type { TableQueries } from '../../../../components/ui/DataTable'
 
 // Автомобили: lookup-ответ уже содержит названия всей цепочки
 export interface VehiclesTableProps extends TableQueries {
   items: readonly VehicleLookup[] | undefined
-  actions: EntityActionsApi<'vehicles'>
+  actions: EntityActionsApi<VehicleLookup>
   onOpen?: (item: VehicleLookup) => void
   compact?: boolean
   empty?: ReactNode

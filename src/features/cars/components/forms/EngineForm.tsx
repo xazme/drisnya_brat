@@ -10,11 +10,11 @@ import type {
 } from '../../api/types'
 import { useFormState } from '../../../../lib/useForm'
 import { focusFirstError, isEmpty, required, validate } from '../../../../lib/validate'
-import { BrandSelect } from '../selects'
+import { BrandSelect } from '../../../../domain/vehicle/components/hierarchySelects'
 import { Field, FieldRow } from '../../../../components/ui/Field'
 import { Input } from '../../../../components/ui/Input'
 import { Select } from '../../../../components/ui/Select'
-import { FormDialog } from './FormDialog'
+import { FormDialog } from '../../../../components/ui/FormDialog'
 
 const capacityRule = (value: unknown): string | undefined => {
   if (isEmpty(value)) return 'Укажите объём, например 2.0'

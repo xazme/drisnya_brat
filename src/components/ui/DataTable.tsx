@@ -19,14 +19,17 @@ export interface DataColumn<T> {
   className?: string
 }
 
-export interface DataTableProps<T extends TableRow> {
-  columns: readonly DataColumn<T>[]
-  rows: readonly T[] | undefined
-  onRowClick?: (row: T) => void
+export interface TableQueries {
   isLoading?: boolean
   isFetching?: boolean
   error?: Error | null
   onRetry?: () => void
+}
+
+export interface DataTableProps<T extends TableRow> extends TableQueries {
+  columns: readonly DataColumn<T>[]
+  rows: readonly T[] | undefined
+  onRowClick?: (row: T) => void
   loadingRows?: number
   empty?: ReactNode
   compact?: boolean

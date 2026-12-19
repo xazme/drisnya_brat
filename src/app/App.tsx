@@ -1,11 +1,11 @@
 import { useLayoutEffect, useState } from 'react'
-import { Link, RouteOutlet } from './app/Router'
-import { useRouter } from './app/routing'
-import { CATALOGS, routes } from './app/routes'
-import NotFoundPage from './pages/NotFoundPage'
-import { IconButton } from './components/ui/Button'
-import { ThemeSwitch } from './components/ui/ThemeSwitch'
-import { cx } from './lib/cx'
+import { Link, RouteOutlet } from '../core/router/Router'
+import { useRouter } from '../core/router/routing'
+import { CATALOGS, HOME_PATH, routes } from './routes'
+import NotFoundPage from '../pages/NotFoundPage'
+import { IconButton } from '../components/ui/Button'
+import { ThemeSwitch } from '../components/ui/ThemeSwitch'
+import { cx } from '../lib/cx'
 
 // Плоский список пунктов меню с номерами: раздел каталога → пункты с индексом [01], [02]…
 const navItems: Array<
@@ -93,7 +93,10 @@ export default function App() {
           </div>
         </header>
         <main className="content" id="main">
-          <RouteOutlet routes={routes} notFound={<NotFoundPage />} />
+          <RouteOutlet
+            routes={routes}
+            notFound={<NotFoundPage homeTo={HOME_PATH} homeLabel="Перейти к маркам автомобилей" />}
+          />
         </main>
       </div>
     </div>

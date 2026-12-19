@@ -2,19 +2,19 @@ import type { ReactNode } from 'react'
 import { DataTable } from '../../../../components/ui/DataTable'
 import type { DataColumn } from '../../../../components/ui/DataTable'
 import { EmptyState } from '../../../../components/ui/EmptyState'
-import { EntityActions } from '../EntityActions'
-import { EnumText } from '../EnumText'
+import { EntityActions } from '../../../../catalog/components/EntityActions'
+import { EnumText } from '../../../../domain/vehicle/components/EnumText'
 import { StatusBadge } from '../StatusBadge'
 import type { EntityActionsApi } from '../useEntityActions'
 import type { EngineLookup } from '../../api/types'
 import { formatCapacity } from '../../../../lib/format'
 import { BrandLink } from '../BrandLink'
 import { useBrandNames } from '../useBrandNames'
-import type { TableQueries } from './ModelsTable'
+import type { TableQueries } from '../../../../components/ui/DataTable'
 
 export interface EnginesTableProps extends TableQueries {
   items: readonly EngineLookup[] | undefined
-  actions: EntityActionsApi<'engines'>
+  actions: EntityActionsApi<EngineLookup>
   showBrand?: boolean
   onCreate?: ReactNode
 }

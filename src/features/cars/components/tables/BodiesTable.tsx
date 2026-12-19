@@ -1,18 +1,18 @@
 import type { ReactNode } from 'react'
-import { Link } from '../../../../app/Router'
+import { Link } from '../../../../core/router/Router'
 import { DataTable } from '../../../../components/ui/DataTable'
 import type { DataColumn } from '../../../../components/ui/DataTable'
 import { EmptyState } from '../../../../components/ui/EmptyState'
-import { EntityActions } from '../EntityActions'
-import { EnumText } from '../EnumText'
+import { EntityActions } from '../../../../catalog/components/EntityActions'
+import { EnumText } from '../../../../domain/vehicle/components/EnumText'
 import { StatusBadge } from '../StatusBadge'
 import type { EntityActionsApi } from '../useEntityActions'
 import type { GenerationBodyLookup } from '../../api/types'
-import type { TableQueries } from './ModelsTable'
+import type { TableQueries } from '../../../../components/ui/DataTable'
 
 export interface BodiesTableProps extends TableQueries {
   items: readonly GenerationBodyLookup[] | undefined
-  actions: EntityActionsApi<'generation-bodies'>
+  actions: EntityActionsApi<GenerationBodyLookup>
   onOpen?: (item: GenerationBodyLookup) => void
   onCreate?: ReactNode
 }

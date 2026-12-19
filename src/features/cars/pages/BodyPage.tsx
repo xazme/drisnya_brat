@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Link } from '../../../app/Router'
-import { usePageTitle, useParams, useRouter } from '../../../app/routing'
+import { Link } from '../../../core/router/Router'
+import { usePageTitle, useParams, useRouter } from '../../../core/router/routing'
 import {
   useBrand,
   useBrandModel,
@@ -12,8 +12,8 @@ import {
 import type { GenerationBodyLookup, VehicleSpecLookup } from '../api/types'
 import { BodyForm } from '../components/forms/BodyForm'
 import { SpecForm } from '../components/forms/SpecForm'
-import { DeleteButton } from '../components/DeleteButton'
-import { EnumText } from '../components/EnumText'
+import { DeleteButton } from '../../../catalog/components/DeleteButton'
+import { EnumText } from '../../../domain/vehicle/components/EnumText'
 import { StatusBadge } from '../components/StatusBadge'
 import { SpecsTable } from '../components/tables/SpecsTable'
 import { VehiclesTable } from '../components/tables/VehiclesTable'

@@ -1,11 +1,11 @@
 import { useMemo } from 'react'
 import type { ReactNode } from 'react'
-import { Link } from '../../../../app/Router'
+import { Link } from '../../../../core/router/Router'
 import { DataTable } from '../../../../components/ui/DataTable'
 import type { DataColumn } from '../../../../components/ui/DataTable'
 import { EmptyState } from '../../../../components/ui/EmptyState'
-import { EntityActions } from '../EntityActions'
-import { EnumText } from '../EnumText'
+import { EntityActions } from '../../../../catalog/components/EntityActions'
+import { EnumText } from '../../../../domain/vehicle/components/EnumText'
 import { StatusBadge } from '../StatusBadge'
 import type { EntityActionsApi } from '../useEntityActions'
 import { useEngines, useGearboxes } from '../../api/queries'
@@ -14,13 +14,13 @@ import { paths } from '../../paths'
 import { DASH, formatCapacity } from '../../../../lib/format'
 import { BrandLink } from '../BrandLink'
 import { useBrandNames } from '../useBrandNames'
-import type { TableQueries } from './ModelsTable'
+import type { TableQueries } from '../../../../components/ui/DataTable'
 
 // Силовой агрегат = двигатель + КПП + привод. Названия агрегатов подтягиваются
 // из справочников (в lookup-ответе только id)
 export interface PowerTrainsTableProps extends TableQueries {
   items: readonly PowerTrainLookup[] | undefined
-  actions: EntityActionsApi<'power-trains'>
+  actions: EntityActionsApi<PowerTrainLookup>
   showBrand?: boolean
   onCreate?: ReactNode
 }

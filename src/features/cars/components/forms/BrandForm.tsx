@@ -5,7 +5,7 @@ import { useFormState } from '../../../../lib/useForm'
 import { focusFirstError, required, validate } from '../../../../lib/validate'
 import { Field } from '../../../../components/ui/Field'
 import { Input } from '../../../../components/ui/Input'
-import { FormDialog } from './FormDialog'
+import { FormDialog } from '../../../../components/ui/FormDialog'
 
 export interface BrandFormProps {
   //Lookup или Details — для переименования достаточно lookup-полей

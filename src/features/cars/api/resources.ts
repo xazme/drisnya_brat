@@ -1,4 +1,6 @@
-import { apiDelete, apiGet, apiPatch, apiPost } from '../../../api/client'
+import { catalogApi } from '../../../catalog/api/client'
+import { applyChangeOps, lookupPatchFromOps, pastTense as sharedPastTense } from '../../../catalog/api/resources'
+import type { ChangeOp, ChangeOps as SharedChangeOps, Gender, ResourceMetaBase } from '../../../catalog/api/resources'
 import { enumLabel } from './types'
 import type {
   BodyType,
@@ -15,20 +17,12 @@ import type {
   WheelDrive,
   WheelPosition,
 } from './types'
-// Все пути — из openapi.yaml (Productization Management API)
-export const API_BASE = '/api/v1/management/productization'
 
-export type Gender = 'm' | 'f' | 'n'
 
-export interface ResourceMeta<K extends ResourceKey> {
-  one: string
-  many: string
-  forms: readonly [one: string, few: string, many: string]
-  // род названия — для согласования сообщений («удалён / удалена»)
-  g: Gender
+export type { Gender }
+
+export interface ResourceMeta<K extends ResourceKey> extends ResourceMetaBase {
   title: (item: Lookup<K> | undefined) => string | undefined
-  // поле, по которому работает prefix-поиск
-  searchField: 'name' | 'code' | null
 }
 
 export const RESOURCES: { [K in ResourceKey]: ResourceMeta<K> } = {
@@ -108,7 +102,7 @@ export const RESOURCES: { [K in ResourceKey]: ResourceMeta<K> } = {
 }
 
 export function pastTense<K extends ResourceKey>(resource: K, forms: Record<Gender, string>): string {
-  return forms[RESOURCES[resource].g]
+  return sharedPastTense(RESOURCES[resource].g, forms)
 }
 
 export function itemTitle<K extends ResourceKey>(resource: K, item: Lookup<K> | undefined): string {
@@ -133,16 +127,15 @@ export const DEPENDENTS: { [K in ResourceKey]: readonly ResourceKey[] } = {
 
 export const api = {
   list: <K extends ResourceKey>(resource: K, params: ListParamsFor<K>): Promise<ListResult<K>> =>
-    apiGet<ListResult<K>>(`${API_BASE}/${resource}`, params),
+    catalogApi.list<ListResult<K>>(resource, params),
   get: <K extends ResourceKey>(resource: K, id: string): Promise<Details<K>> =>
-    apiGet<Details<K>>(`${API_BASE}/${resource}/${id}`),
+    catalogApi.get<Details<K>>(resource, id),
   create: <K extends ResourceKey>(resource: K, body: CreateBody<K>): Promise<IdResponse> =>
-    apiPost<IdResponse>(`${API_BASE}/${resource}`, body),
-  remove: (resource: ResourceKey, id: string): Promise<void> => apiDelete(`${API_BASE}/${resource}/${id}`),
-  recover: (resource: ResourceKey, id: string): Promise<void> =>
-    apiPatch<void>(`${API_BASE}/${resource}/${id}/recover`),
+    catalogApi.create(resource, body),
+  remove: (resource: ResourceKey, id: string): Promise<void> => catalogApi.remove(resource, id),
+  recover: (resource: ResourceKey, id: string): Promise<void> => catalogApi.recover(resource, id),
   change: (resource: ChangeableResource, id: string, operation: string, body: object): Promise<void> =>
-    apiPatch<void>(`${API_BASE}/${resource}/${id}/${operation}`, body),
+    catalogApi.change(resource, id, operation, body),
 }
 
 // --- Изменяемые поля сущностей → PATCH-операции API ---
@@ -165,18 +158,7 @@ export interface ChangeShapes {
 export type ChangeableResource = keyof ChangeShapes
 export type ChangePatch<K extends ChangeableResource> = Partial<ChangeShapes[K]>
 
-interface ChangeOp<V> {
-  // суффикс PATCH-эндпоинта
-  operation: string
-  // тело запроса
-  body: (value: V) => object
-  // как изменение отражается в lookup-объекте (для optimistic-обновления и сверки)
-  lookup: (value: V) => Record<string, unknown>
-}
-
-type ChangeOps = {
-  [K in ChangeableResource]: { [F in keyof ChangeShapes[K]]: ChangeOp<ChangeShapes[K][F]> }
-}
+type ChangeOps = SharedChangeOps<ChangeShapes>
 
 const CHANGES: ChangeOps = {
   'car-brands': {
@@ -222,28 +204,17 @@ const CHANGES: ChangeOps = {
 }
 
 export function applyChanges<K extends ChangeableResource>(resource: K, id: string, patch: ChangePatch<K>): Promise<void[]> {
-  const ops = CHANGES[resource] as Record<string, ChangeOp<unknown>>
-  return Promise.all(
-    Object.entries(patch).map(([field, value]) => {
-      const op = ops[field]
-      return api.change(resource, id, op.operation, op.body(value))
-    }),
+  return applyChangeOps(
+    resource,
+    id,
+    patch as Record<string, unknown>,
+    CHANGES[resource] as Record<string, ChangeOp<unknown>>,
   )
 }
 
-// Сводка optimistic-обновления lookup-объекта по всем полям patch
 export function lookupPatch<K extends ChangeableResource>(resource: K, patch: ChangePatch<K>): Record<string, unknown> {
-  const ops = CHANGES[resource] as Record<string, ChangeOp<unknown>>
-  return Object.entries(patch).reduce<Record<string, unknown>>((acc, [field, value]) => {
-    return { ...acc, ...ops[field].lookup(value) }
-  }, {})
-}
-
-// Проверяет, что read-модель уже отражает patch (в lookup-объекте или карточке)
-export function reflectsPatch<K extends ChangeableResource>(resource: K, patch: ChangePatch<K>, item: Lookup<K>): boolean {
-  const expected = lookupPatch(resource, patch)
-  return Object.entries(expected).every(([field, value]) => {
-    const actual = (item as unknown as Record<string, unknown>)[field] ?? null
-    return actual === (value ?? null)
-  })
+  return lookupPatchFromOps(
+    patch as Record<string, unknown>,
+    CHANGES[resource] as Record<string, ChangeOp<unknown>>,
+  )
 }

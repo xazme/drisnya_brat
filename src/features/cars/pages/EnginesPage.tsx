@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react'
-import { usePageTitle, useSearchParams } from '../../../app/routing'
-import { useBrands, useEngines } from '../api/queries'
+import { useState } from 'react'
+import { usePageTitle, useSearchParams } from '../../../core/router/routing'
+import { useEngines } from '../api/queries'
 import type { EngineLookup } from '../api/types'
 import { EngineForm } from '../components/forms/EngineForm'
-import { BrandSelect } from '../components/selects'
+import { BrandSelect } from '../../../domain/vehicle/components/hierarchySelects'
+import { useBrandNames } from '../components/useBrandNames'
 import { EnginesTable } from '../components/tables/EnginesTable'
 import { Button } from '../../../components/ui/Button'
 import { Field } from '../../../components/ui/Field'
@@ -22,11 +23,10 @@ export default function EnginesPage() {
   const [dialog, setDialog] = useState<{ item?: EngineLookup } | null>(null)
   const hasFilters = Boolean(carBrandId || q || includeDeleted)
 
-  const brands = useBrands({ includeDeleted: true })
   const engines = useEngines({ carBrandId: carBrandId || undefined, prefix: q || undefined, includeDeleted })
   const actions = useEntityActions('engines', { onEdit: (item) => setDialog({ item }) })
 
-  const brandById = useMemo(() => new Map((brands.data ?? []).map((brand) => [brand.id, brand])), [brands.data])
+  const brandById = useBrandNames()
   const editBrand = dialog?.item ? brandById.get(dialog.item.carBrandId) : undefined
 
   return (

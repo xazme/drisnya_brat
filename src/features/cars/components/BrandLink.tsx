@@ -1,4 +1,4 @@
-import { Link } from '../../../app/Router'
+import { Link } from '../../../core/router/Router'
 import { paths } from '../paths'
 import type { BrandTab } from '../paths'
 import type { useBrandNames } from './useBrandNames'
