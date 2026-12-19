@@ -16,13 +16,17 @@ const useList = <K extends ResourceKey>(
 const useItem = <K extends ResourceKey>(resource: K, id: string | undefined): ItemQuery<K> =>
   useCatalogItem<Details<K>>(resource, id)
 
+// Все списки parts с курсорной пагинацией: держим предыдущую страницу при перелистывании
+const cursorListOptions = { staleTime: 30_000, keepPrevious: true }
+
 // Названия запчастей
 export const usePartNames = (params: ListParamsFor<'part-names'> = {}): ListQuery<'part-names'> =>
-  useList('part-names', params)
+  useList('part-names', params, cursorListOptions)
 export const usePartName = (id: string | undefined): ItemQuery<'part-names'> => useItem('part-names', id)
 
 // OEM-номера
-export const useOems = (params: ListParamsFor<'oems'> = {}): ListQuery<'oems'> => useList('oems', params)
+export const useOems = (params: ListParamsFor<'oems'> = {}): ListQuery<'oems'> =>
+  useList('oems', params, cursorListOptions)
 export const useOem = (id: string | undefined): ItemQuery<'oems'> => useItem('oems', id)
 
 // Запчасти (курсорная постраничная навигация)
@@ -30,18 +34,19 @@ export const useVehicleParts = (
   params: ListParamsFor<'vehicle-parts'>,
   options: { enabled?: boolean } = {},
 ): ListQuery<'vehicle-parts'> =>
-  useList('vehicle-parts', params, { staleTime: 30_000, keepPrevious: true, enabled: options.enabled })
+  useList('vehicle-parts', params, { ...cursorListOptions, enabled: options.enabled })
 export const useVehiclePart = (id: string | undefined): ItemQuery<'vehicle-parts'> => useItem('vehicle-parts', id)
 
 // Связи запчастей с OEM-номерами
 export const useVehiclePartOems = (params: ListParamsFor<'vehicle-part-oems'> = {}): ListQuery<'vehicle-part-oems'> =>
-  useList('vehicle-part-oems', params)
+  useList('vehicle-part-oems', params, cursorListOptions)
 export const useVehiclePartOem = (id: string | undefined): ItemQuery<'vehicle-part-oems'> =>
   useItem('vehicle-part-oems', id)
 
 // Совместимости запчастей с автомобилями
 export const useVehiclePartCompatibilities = (
   params: ListParamsFor<'vehicle-part-compatibilities'> = {},
-): ListQuery<'vehicle-part-compatibilities'> => useList('vehicle-part-compatibilities', params)
+): ListQuery<'vehicle-part-compatibilities'> =>
+  useList('vehicle-part-compatibilities', params, cursorListOptions)
 export const useVehiclePartCompatibility = (id: string | undefined): ItemQuery<'vehicle-part-compatibilities'> =>
   useItem('vehicle-part-compatibilities', id)

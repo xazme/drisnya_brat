@@ -10,10 +10,10 @@ import { vehicleFilterParams } from './vehicleFilters'
 import type { VehicleSelectFilters } from './vehicleFilters'
 
 export function PartNameSelect({ scope = 'active', value, onChange, placeholder, ...rest }: LookupSelectProps) {
-  const { data, isPending } = usePartNames(SCOPE_PARAMS[scope])
+  const { data, isPending } = usePartNames({ ...SCOPE_PARAMS[scope], size: 100 })
   const options = useMemo<SelectOption[]>(
     () =>
-      (data ?? []).map((item) => ({
+      (data?.items ?? []).map((item) => ({
         value: item.id,
         label: `${item.name} · ${item.articlePrefix}${item.isDeleted ? ' (удалено)' : ''}`,
       })),
@@ -39,10 +39,10 @@ export function OemSelect({
   placeholder,
   ...rest
 }: LookupSelectProps & { excludeIds?: ReadonlySet<string> }) {
-  const { data, isPending } = useOems(SCOPE_PARAMS[scope])
+  const { data, isPending } = useOems({ ...SCOPE_PARAMS[scope], size: 100 })
   const options = useMemo<SelectOption[]>(
     () =>
-      (data ?? [])
+      (data?.items ?? [])
         .filter((item) => !excludeIds?.has(item.id))
         .map((item) => ({
           value: item.id,

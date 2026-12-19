@@ -276,7 +276,7 @@ paths:
     get:
       tags:
       - Vehicle Part Oems
-      summary: Get vehicle part OEM number links lookup list
+      summary: Get vehicle part OEM number links lookup page with cursor pagination
       operationId: getAll_3
       parameters:
       - name: vehiclePartId
@@ -297,15 +297,25 @@ paths:
         schema:
           type: boolean
           default: false
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 50
       responses:
         "200":
           description: OK
           content:
             '*/*':
               schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/VehiclePartOemLookupResponse"
+                $ref: "#/components/schemas/CursorPageVehiclePartOemLookupResponse"
     post:
       tags:
       - Vehicle Part Oems
@@ -328,7 +338,7 @@ paths:
     get:
       tags:
       - Vehicle Part Compatibilities
-      summary: Get vehicle part compatibilities lookup list
+      summary: Get vehicle part compatibilities lookup page with cursor pagination
       operationId: getAll_4
       parameters:
       - name: vehiclePartId
@@ -349,15 +359,25 @@ paths:
         schema:
           type: boolean
           default: false
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 50
       responses:
         "200":
           description: OK
           content:
             '*/*':
               schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/VehiclePartCompatibilityLookupResponse"
+                $ref: "#/components/schemas/CursorPageVehiclePartCompatibilityLookupResponse"
     post:
       tags:
       - Vehicle Part Compatibilities
@@ -432,8 +452,8 @@ paths:
     get:
       tags:
       - Part Names
-      summary: Get part names lookup list (with optional prefix search and soft-delete
-        filter)
+      summary: Get part names lookup page with cursor pagination (with optional prefix
+        search and soft-delete filter)
       operationId: getAll_6
       parameters:
       - name: prefix
@@ -447,15 +467,25 @@ paths:
         schema:
           type: boolean
           default: false
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 50
       responses:
         "200":
           description: OK
           content:
             '*/*':
               schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/PartNameLookupResponse"
+                $ref: "#/components/schemas/CursorPagePartNameLookupResponse"
     post:
       tags:
       - Part Names
@@ -478,7 +508,8 @@ paths:
     get:
       tags:
       - Oems
-      summary: Get OEM numbers lookup list (prefix is matched by the normalized number)
+      summary: Get OEM numbers lookup page with cursor pagination (prefix is matched
+        by the normalized number)
       operationId: getAll_7
       parameters:
       - name: prefix
@@ -492,15 +523,25 @@ paths:
         schema:
           type: boolean
           default: false
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 50
       responses:
         "200":
           description: OK
           content:
             '*/*':
               schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/OemLookupResponse"
+                $ref: "#/components/schemas/CursorPageOemLookupResponse"
     post:
       tags:
       - Oems
@@ -2916,6 +2957,17 @@ components:
         updatedDateTimeUtc:
           type: string
           format: date-time
+    CursorPageVehiclePartOemLookupResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/VehiclePartOemLookupResponse"
+        nextCursor:
+          type: string
+        hasNext:
+          type: boolean
     VehiclePartOemLookupResponse:
       type: object
       properties:
@@ -2950,6 +3002,17 @@ components:
         updatedDateTimeUtc:
           type: string
           format: date-time
+    CursorPageVehiclePartCompatibilityLookupResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/VehiclePartCompatibilityLookupResponse"
+        nextCursor:
+          type: string
+        hasNext:
+          type: boolean
     VehiclePartCompatibilityLookupResponse:
       type: object
       properties:
@@ -3030,6 +3093,17 @@ components:
         updatedDateTimeUtc:
           type: string
           format: date-time
+    CursorPagePartNameLookupResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/PartNameLookupResponse"
+        nextCursor:
+          type: string
+        hasNext:
+          type: boolean
     PartNameLookupResponse:
       type: object
       properties:
@@ -3062,6 +3136,17 @@ components:
         updatedDateTimeUtc:
           type: string
           format: date-time
+    CursorPageOemLookupResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/OemLookupResponse"
+        nextCursor:
+          type: string
+        hasNext:
+          type: boolean
     OemLookupResponse:
       type: object
       properties:

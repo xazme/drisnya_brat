@@ -1,15 +1,18 @@
 import { useState } from 'react'
+import type { ReactNode } from 'react'
 import { usePageTitle, useSearchParams } from '../../../core/router/routing'
 import { useOems } from '../api/queries'
-import type { OemLookup } from '../api/types'
+import type { ListParamsFor, OemLookup } from '../api/types'
 import { OemForm } from '../components/forms/OemForm'
 import { OemsTable } from '../components/tables/OemsTable'
 import { useEntityActions } from '../components/useEntityActions'
+import type { EntityActionsApi } from '../components/useEntityActions'
+import { CursorListSection } from '../../../catalog/components/CursorListSection'
 import { Button } from '../../../components/ui/Button'
 import { PageHeader } from '../../../components/ui/PageHeader'
 import { SearchInput } from '../../../components/ui/SearchInput'
 import { Switch } from '../../../components/ui/Switch'
-import { formatCount } from '../../../lib/format'
+import { useCursorStack } from '../../../lib/useCursorStack'
 
 // Справочник OEM-номеров; prefix-поиск на бэкенде идёт по нормализованному номеру
 export default function OemsPage() {
@@ -19,21 +22,17 @@ export default function OemsPage() {
   const includeDeleted = params.get('deleted') === '1'
   const [dialog, setDialog] = useState<{ item?: OemLookup } | null>(null)
 
-  const { data, isPending, isFetching, error, refetch } = useOems({
+  const query: Omit<ListParamsFor<'oems'>, 'cursor'> = {
     prefix: q || undefined,
     includeDeleted,
-  })
+  }
   const actions = useEntityActions('oems', { onEdit: (item) => setDialog({ item }) })
-
-  const subtitle = data
-    ? `${formatCount(data.length, ['OEM-номер', 'OEM-номера', 'OEM-номеров'])}${q ? ` по префиксу «${q}»` : ''}`
-    : 'Справочник OEM-номеров: исходное написание и нормализованное значение'
 
   return (
     <div className="page">
       <PageHeader
         title="OEM-номера"
-        subtitle={subtitle}
+        subtitle="Справочник OEM-номеров: исходное написание и нормализованное значение"
         actions={
           <Button variant="primary" icon="plus" onClick={() => setDialog({})}>
             Добавить OEM-номер
@@ -53,12 +52,9 @@ export default function OemsPage() {
           onChange={(event) => setParams({ deleted: event.target.checked ? '1' : '' })}
         />
       </div>
-      <OemsTable
-        items={data}
-        isLoading={isPending}
-        isFetching={isFetching}
-        error={error}
-        onRetry={refetch}
+      <OemsSection
+        key={JSON.stringify(query)}
+        query={query}
         actions={actions}
         onCreate={
           <Button variant="primary" size="sm" icon="plus" onClick={() => setDialog({})}>
@@ -68,5 +64,32 @@ export default function OemsPage() {
       />
       {dialog ? <OemForm oem={dialog.item} onClose={() => setDialog(null)} /> : null}
     </div>
+  )
+}
+
+interface OemsSectionProps {
+  query: Omit<ListParamsFor<'oems'>, 'cursor'>
+  actions: EntityActionsApi<OemLookup>
+  onCreate: ReactNode
+}
+
+function OemsSection({ query, actions, onCreate }: OemsSectionProps) {
+  const pager = useCursorStack()
+  const oems = useOems({ ...query, cursor: pager.cursor })
+
+  return (
+    <CursorListSection
+      pager={pager}
+      data={oems.data}
+      isPending={oems.isPending}
+      isFetching={oems.isFetching}
+      isPlaceholderData={oems.isPlaceholderData}
+      error={oems.error}
+      onRetry={oems.refetch}
+      labels={['OEM-номер', 'OEM-номера', 'OEM-номеров']}
+      renderTable={(items, queries) => (
+        <OemsTable items={items} {...queries} actions={actions} onCreate={onCreate} />
+      )}
+    />
   )
 }

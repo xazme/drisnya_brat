@@ -20,7 +20,7 @@ export interface PartOemFormProps {
 
 export function PartOemForm({ part, onClose }: PartOemFormProps) {
   const create = useCreatePartOem(part.id, { onSuccess: onClose })
-  const { data: oems } = useOems({ includeDeleted: false })
+  const { data: oems } = useOems({ includeDeleted: false, size: 100 })
   const form = useFormState<Values>({ oemId: '' })
   const linkedIds = useMemo(
     () => new Set(part.oems.filter((link) => !link.isDeleted).map((link) => link.oemId)),
@@ -40,7 +40,7 @@ export function PartOemForm({ part, onClose }: PartOemFormProps) {
       focusFirstError(nextErrors)
       return
     }
-    const oem = oems?.find((item) => item.id === form.values.oemId)
+    const oem = oems?.items.find((item) => item.id === form.values.oemId)
     create.mutate({ oemId: form.values.oemId, oem })
   }
 

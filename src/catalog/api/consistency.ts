@@ -52,7 +52,13 @@ export function createConsistency(config: ConsistencyConfig) {
     return queryClient
       .getQueryCache()
       .findAll({ queryKey: [resource] })
-      .filter((query) => query.getObserversCount() > 0 && query.queryKey[1] === 'list')
+      .filter((query) => {
+        if (query.getObserversCount() === 0 || query.queryKey[1] !== 'list') return false
+        const params = (query.queryKey[2] ?? {}) as Record<string, unknown>
+        // Страница с курсором — произвольный срез списка: новый/изменённый объект
+        // не обязан быть на ней, поэтому сверяемся по карточке detail-запроса
+        return !params.cursor
+      })
       .map((query) => ({ key: query.queryKey, params: (query.queryKey[2] ?? {}) as Record<string, unknown> }))
   }
 
@@ -135,6 +141,8 @@ export function createConsistency(config: ConsistencyConfig) {
     for (const query of queryClient.getQueryCache().findAll({ queryKey: [resource] })) {
       if (query.queryKey[1] !== 'list' || !query.state.data) continue
       const params = (query.queryKey[2] ?? {}) as Record<string, unknown>
+      // Не вставляем новый объект в чужие страницы курсорной пагинации
+      if (params.cursor) continue
       if (!matchesParams(resource, params, item)) continue
       queryClient.setQueryData(query.queryKey, (old: unknown) => {
         if (Array.isArray(old)) return [item, ...old.filter((entry: T) => entry.id !== item.id)]

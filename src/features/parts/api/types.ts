@@ -112,6 +112,8 @@ export interface CreateVehiclePartCompatibilityRequest {
 export interface ListParams {
   includeDeleted?: boolean
   prefix?: string
+  cursor?: string
+  size?: number
 }
 
 export interface VehiclePartListParams {
@@ -131,12 +133,16 @@ export interface VehiclePartOemListParams {
   vehiclePartId?: string
   oemId?: string
   includeDeleted?: boolean
+  cursor?: string
+  size?: number
 }
 
 export interface VehiclePartCompatibilityListParams {
   vehiclePartId?: string
   vehicleId?: string
   includeDeleted?: boolean
+  cursor?: string
+  size?: number
 }
 
 // --- Форма каждого ресурса: lookup-элемент, карточка, тело создания, параметры и результат списка ---
@@ -147,14 +153,14 @@ export interface ResourceShapes {
     details: PartNameDetails
     create: CreatePartNameRequest
     params: ListParams
-    list: PartNameLookup[]
+    list: CursorPage<PartNameLookup>
   }
   oems: {
     lookup: OemLookup
     details: OemDetails
     create: CreateOemRequest
     params: ListParams
-    list: OemLookup[]
+    list: CursorPage<OemLookup>
   }
   'vehicle-parts': {
     lookup: VehiclePartLookup
@@ -168,14 +174,14 @@ export interface ResourceShapes {
     details: VehiclePartOemDetails
     create: CreateVehiclePartOemRequest
     params: VehiclePartOemListParams
-    list: VehiclePartOemLookup[]
+    list: CursorPage<VehiclePartOemLookup>
   }
   'vehicle-part-compatibilities': {
     lookup: VehiclePartCompatibilityLookup
     details: VehiclePartCompatibilityDetails
     create: CreateVehiclePartCompatibilityRequest
     params: VehiclePartCompatibilityListParams
-    list: VehiclePartCompatibilityLookup[]
+    list: CursorPage<VehiclePartCompatibilityLookup>
   }
 }
 
