@@ -25,6 +25,7 @@ export function GearboxesTable({ items, actions, showBrand = false, onCreate, ..
     columns.push({
       key: 'carBrandId',
       header: 'Марка',
+      width: '200px',
       render: (gearbox) => <BrandLink brandId={gearbox.carBrandId} brandById={brandById} tab="gearboxes" />,
     })
   }
@@ -32,7 +33,10 @@ export function GearboxesTable({ items, actions, showBrand = false, onCreate, ..
     {
       key: 'code',
       header: 'Код',
-      render: (gearbox) => <span className="cell-title mono">{gearbox.code}</span>,
+      width: '140px',
+      render: (gearbox) => (
+        <span className="cell-title mono">{gearbox.code}</span>
+      ),
     },
     {
       key: 'type',
@@ -43,6 +47,7 @@ export function GearboxesTable({ items, actions, showBrand = false, onCreate, ..
       key: 'stages',
       header: 'Ступени',
       align: 'right',
+      width: '120px',
       render: (gearbox) => gearbox.stages,
     },
     {

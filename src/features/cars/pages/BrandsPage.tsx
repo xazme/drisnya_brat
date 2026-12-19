@@ -18,7 +18,7 @@ import { formatCount } from '../../../lib/format'
 import { paths } from '../paths'
 
 export default function BrandsPage() {
-  usePageTitle('Марки автомобилей')
+  usePageTitle('Марки и модели')
   const { navigate } = useRouter()
   const [params, setParams] = useSearchParams()
   const q = params.get('q') ?? ''
@@ -59,7 +59,7 @@ export default function BrandsPage() {
   return (
     <div className="page">
       <PageHeader
-        title="Марки автомобилей"
+        title="Марки и модели"
         subtitle={subtitle}
         actions={
           <Button variant="primary" icon="plus" onClick={() => setDialog({})}>
@@ -76,7 +76,7 @@ export default function BrandsPage() {
         />
       </div>
       <DataTable
-        label="Марки автомобилей"
+        label="Марки и модели"
         columns={columns}
         rows={data}
         isLoading={isPending}

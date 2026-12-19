@@ -1,7 +1,7 @@
 // Типы API каталога «Запчасти» — по openapi.yaml (Productization Management API).
 // Типы автомобильной иерархии переиспользуются из domain/vehicle
 
-import type { BodyType, FuelType, GearboxType, WheelDrive, WheelPosition } from '../../../domain/vehicle/enums'
+import type { BodyType, FuelType, GearboxType, MarketSpec, WheelDrive, WheelPosition } from '../../../domain/vehicle/enums'
 import type { CursorPage, DetailsBase, IdResponse, LookupBase } from '../../../catalog/api/types'
 
 export type { CursorPage, DetailsBase, IdResponse, LookupBase }
@@ -46,6 +46,7 @@ export interface CompatibleVehicleResponse {
   generationBodyType: BodyType
   vehicleSpecId: string
   vehicleSpecWheelPosition: WheelPosition
+  vehicleSpecMarketSpec: MarketSpec
   engineId: string
   engineCode: string
   engineCapacity: number
@@ -105,6 +106,24 @@ export interface CreateVehiclePartOemRequest {
 export interface CreateVehiclePartCompatibilityRequest {
   vehiclePartId: string
   vehicleId: string
+}
+
+export interface BulkCreateVehiclePartOemsRequest {
+  vehiclePartId: string
+  oemIds: string[]
+}
+
+export interface BulkCreateVehiclePartOemsResponse {
+  ids: string[]
+}
+
+export interface BulkCreateVehiclePartCompatibilitiesRequest {
+  vehiclePartId: string
+  vehicleIds: string[]
+}
+
+export interface BulkCreateVehiclePartCompatibilitiesResponse {
+  ids: string[]
 }
 
 // --- Параметры списков ---

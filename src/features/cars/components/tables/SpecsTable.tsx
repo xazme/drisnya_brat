@@ -27,6 +27,11 @@ export function SpecsTable({ items, actions, onCreate, ...queries }: SpecsTableP
       ),
     },
     {
+      key: 'marketSpec',
+      header: 'Рынок',
+      render: (spec) => <EnumText kind="marketSpec" value={spec.marketSpec} />,
+    },
+    {
       key: 'isDeleted',
       header: 'Статус',
       width: '140px',

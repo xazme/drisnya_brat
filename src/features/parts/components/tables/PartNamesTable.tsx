@@ -22,13 +22,6 @@ export function PartNamesTable({ items, actions, onCreate, ...queries }: PartNam
       render: (item) => <span className="cell-title">{item.name}</span>,
     },
     {
-      key: 'articlePrefix',
-      header: 'Префикс артикула',
-      align: 'right',
-      width: '180px',
-      render: (item) => <span className="mono">{item.articlePrefix}</span>,
-    },
-    {
       key: 'isDeleted',
       header: 'Статус',
       width: '140px',
@@ -51,7 +44,7 @@ export function PartNamesTable({ items, actions, onCreate, ...queries }: PartNam
         <EmptyState
           icon="tag"
           title="Названий запчастей пока нет"
-          description="Добавьте название — например, «Колодки тормозные передние» — и числовой префикс артикула. Запчасти создаются по этому справочнику."
+          description="Добавьте название — например, «Колодки тормозные передние». Запчасти создаются по этому справочнику."
           action={onCreate}
         />
       }

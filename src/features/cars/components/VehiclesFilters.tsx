@@ -54,8 +54,6 @@ export function VehiclesFilters({ filters, onChange }: VehiclesFiltersProps) {
         onIncludeDeletedChange={(checked) => onChange({ deleted: checked ? '1' : '' })}
         hasFilters={hasFilters}
         onReset={() => onChange(emptyVehicleFilters())}
-        size={Number(filters.size) || 50}
-        onSizeChange={(value) => onChange({ size: value })}
       />
     </div>
   )

@@ -3,7 +3,7 @@ import type { ComponentPropsWithRef, ReactNode } from 'react'
 import { cx } from '../../lib/cx'
 import { IconButton } from './Button'
 
-export type DialogSize = 'sm' | 'md' | 'lg'
+export type DialogSize = 'sm' | 'md' | 'lg' | 'xl' | '2xl'
 
 export interface DialogProps {
   onClose: () => void

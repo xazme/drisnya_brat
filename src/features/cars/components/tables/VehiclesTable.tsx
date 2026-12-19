@@ -53,8 +53,17 @@ export function VehiclesTable({ items, actions, onOpen, compact = false, empty, 
   columns.push(
     {
       key: 'wheelPosition',
-      header: 'Руль',
-      render: (vehicle) => <EnumText kind="wheelPosition" value={vehicle.vehicleSpecWheelPosition} />,
+      header: 'Спецификация',
+      render: (vehicle) => (
+        <span className="cell-stack">
+          <span className="cell-title">
+            <EnumText kind="wheelPosition" value={vehicle.vehicleSpecWheelPosition} />
+          </span>
+          <span className="cell-sub">
+            <EnumText kind="marketSpec" value={vehicle.vehicleSpecMarketSpec} />
+          </span>
+        </span>
+      ),
     },
     {
       key: 'engine',

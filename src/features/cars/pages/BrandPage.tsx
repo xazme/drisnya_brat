@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { Link } from '../../../core/router/Router'
 import { usePageTitle, useParams, useRouter, useSearchParams } from '../../../core/router/routing'
 import { useBrand, useBrandModels, useEngines, useGearboxes } from '../api/queries'
 import type { BrandModelLookup, CarBrandLookup, EngineLookup, GearboxLookup } from '../api/types'
@@ -59,7 +58,7 @@ export default function BrandPage() {
   }
 
   const name = brand.data?.name
-  const crumbs = [{ label: 'Марки автомобилей', to: paths.brands() }, { label: name ?? 'Марка', loading: brand.isPending }]
+  const crumbs = [{ label: 'Марки и модели', to: paths.brands() }, { label: name ?? 'Марка' }]
 
   const tabs: TabItem[] = [
     { to: paths.brand(brandId ?? '', 'models'), label: TAB_LABELS.models, count: models.data?.length, active: tab === 'models' },
@@ -77,9 +76,7 @@ export default function BrandPage() {
               {brand.data.name}
               <StatusBadge resource="car-brands" isDeleted={brand.data.isDeleted} />
             </>
-          ) : (
-            <span className="skeleton page-header__title-skel" aria-hidden="true" />
-          )
+          ) : null
         }
         subtitle={brand.data?.isDeleted ? 'Марка удалена — её объекты нельзя использовать в новых записях до восстановления.' : undefined}
         actions={
@@ -141,9 +138,6 @@ export default function BrandPage() {
               </Button>
             }
           />
-          <p className="faint">
-            Все двигатели по всем маркам — в разделе <Link to={paths.engines()}>Двигатели</Link>.
-          </p>
         </section>
       ) : null}
 
@@ -168,9 +162,6 @@ export default function BrandPage() {
               </Button>
             }
           />
-          <p className="faint">
-            Все коробки по всем маркам — в разделе <Link to={paths.gearboxes()}>Коробки передач</Link>.
-          </p>
         </section>
       ) : null}
 

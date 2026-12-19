@@ -5,7 +5,6 @@ import { Icon } from './Icon'
 export interface Crumb {
   label: string
   to?: string
-  loading?: boolean
 }
 
 // items: [{ label, to? }] — последний элемент считается текущей страницей
@@ -17,9 +16,7 @@ export function Breadcrumbs({ items, className }: { items: readonly Crumb[]; cla
         const isLast = index === items.length - 1
         return (
           <span key={item.to ?? item.label} className="inline">
-            {item.loading ? (
-              <span className="skeleton crumbs__skel" aria-hidden="true" />
-            ) : isLast || !item.to ? (
+            {isLast || !item.to ? (
               <span className="crumbs__current" aria-current={isLast ? 'page' : undefined}>
                 {item.label}
               </span>

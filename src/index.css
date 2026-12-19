@@ -1,64 +1,102 @@
 /* Дизайн-токены, база и анимации переходов.
-   Палитра и ритм — в духе opencode.ai: почти монохромная серая шкала с волосяными
-   линиями, один синий акцент, Inter для текста и моно-шрифт для «служебной» типографики */
+   Визуальный язык Uber Base: утилитарный монохром (#FFFFFF / #F3F3F3 / #E2E2E2),
+   чёрные главные CTA, Safety Blue #276EF1 только для ссылок, фокуса и выделения,
+   сигнальные цвета для статусов. Тёмная тема — графит #141414 / #1F1F1F.
+   Шрифт — Onest (ближайшая открытая замена Uber Move с поддержкой кириллицы) */
 
 :root {
   color-scheme: light;
   --font-sans:
-    'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Onest Variable', 'Onest', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
     'Helvetica Neue', Arial, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
 
-  --bg: #fbfbfb;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-2: #f5f5f5;
-  --surface-3: #eeeeee;
-  --surface-4: #e0e0e0;
-  --border: #e0e0e0;
-  --border-strong: #d2d2d2;
-  --text: #161616;
-  --text-body: #5c5c5c;
-  --text-muted: #6b6b6b;
-  --text-faint: #888888;
+  --surface-2: #ededed;
+  --surface-3: #e3e3e3;
+  --surface-4: #d6d6d6;
+  --border: #dcdcdc;
+  --border-strong: #bdbdbd;
+  --text: #000000;
+  --text-body: #4b4b4b;
+  --text-muted: #5e5e5e;
+  --text-faint: #757575;
 
-  --accent: #3b5cf6;
-  --accent-hover: #2f49d8;
-  --accent-active: #273db5;
-  --accent-soft: rgba(59, 92, 246, 0.08);
-  --accent-border: rgba(59, 92, 246, 0.4);
+  --accent: #276ef1;
+  --accent-hover: #1e5bd1;
+  --accent-active: #1749a8;
+  --accent-soft: rgba(39, 110, 241, 0.08);
+  --accent-border: rgba(39, 110, 241, 0.4);
+  --link: #276ef1;
   --on-accent: #ffffff;
 
-  --success: #239f50;
-  --success-soft: rgba(35, 159, 80, 0.1);
-  --warn: #b8730a;
-  --warn-soft: rgba(235, 152, 10, 0.13);
-  --danger: #db2424;
-  --danger-hover: #b81c1c;
-  --danger-soft: rgba(219, 36, 36, 0.08);
+  --btn-primary-bg: #000000;
+  --btn-primary-bg-hover: #292929;
+  --btn-primary-bg-active: #4b4b4b;
+  --btn-primary-fg: #ffffff;
+
+  --success: #048848;
+  --success-soft: rgba(4, 136, 72, 0.1);
+  --warn: #8f5c00;
+  --warn-soft: rgba(255, 192, 67, 0.22);
+  --danger: #e11900;
+  --danger-hover: #b81400;
+  --danger-soft: rgba(225, 25, 0, 0.08);
 
   --ring: 0 0 0 2px var(--accent);
   --ring-danger: 0 0 0 2px var(--danger);
-  --shadow-sm: 0 0 0 1px rgba(0, 0, 0, 0.06);
-  --shadow-md:
-    0 0 0 1px rgba(0, 0, 0, 0.1), 0 1px 1px rgba(0, 0, 0, 0.04),
-    0 2px 4px -1px rgba(0, 0, 0, 0.06), 0 6px 12px -4px rgba(0, 0, 0, 0.08);
-  --shadow-lg:
-    0 0 0 1px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06),
-    0 18px 44px -12px rgba(0, 0, 0, 0.24);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.18);
   --backdrop: rgba(0, 0, 0, 0.42);
 
-  --radius-sm: 3px;
-  --radius: 5px;
-  --radius-lg: 8px;
+  --sidebar-bg: #ffffff;
+  --sidebar-border: #e2e2e2;
+  --sidebar-text: #5e5e5e;
+  --sidebar-text-strong: #000000;
+  --sidebar-hover: #f3f3f3;
+  --sidebar-active: #000000;
+  --sidebar-active-fg: #ffffff;
+  --sidebar-indicator: transparent;
 
-  --duration-fast: 120ms;
-  --duration: 150ms;
-  --duration-exit: 100ms;
-  --duration-enter: 160ms;
-  --duration-move: 200ms;
-  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --filter-panel-bg: #ededed;
+  --filter-panel-border: #dcdcdc;
+  --filter-label: #5e5e5e;
+  --filter-field-bg: #ffffff;
+  --filter-field-text: #000000;
+  --filter-action: #4b4b4b;
+  --filter-action-hover: #000000;
+  --filter-focus: #276ef1;
+  --filter-divider: rgba(0, 0, 0, 0.08);
+  --filter-switch-track: #c7c7c7;
+  --filter-hover-bg: rgba(0, 0, 0, 0.05);
+  --filter-icon: #757575;
 
-  --sidebar-width: 236px;
+  --hero-bg: #141414;
+  --hero-border: #141414;
+  --hero-fg: #ffffff;
+  --hero-muted: #a6a6a6;
+  --hero-tile: rgba(255, 255, 255, 0.08);
+  --hero-tile-hover: rgba(255, 255, 255, 0.14);
+  --hero-tile-active-bg: #ffffff;
+  --hero-tile-active-fg: #141414;
+  --hero-icon-bg: rgba(39, 110, 241, 0.22);
+  --hero-icon-fg: #7bb0ff;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --duration-fast: 150ms;
+  --duration: 200ms;
+  --duration-exit: 120ms;
+  --duration-enter: 200ms;
+  --duration-move: 240ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  --sidebar-width: 72px;
   --topbar-height: 48px;
   --font-size: 14px;
   --fs-micro: 11px;
@@ -68,41 +106,76 @@
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0c0c0c;
-  --surface: #161616;
-  --surface-2: #1a1a1a;
-  --surface-3: #242424;
-  --surface-4: #2e2e2e;
+  --bg: #141414;
+  --surface: #1f1f1f;
+  --surface-2: #262626;
+  --surface-3: #2e2e2e;
+  --surface-4: #3a3a3a;
   --border: #2e2e2e;
   --border-strong: #4b4b4b;
-  --text: #fafafa;
-  --text-body: #aeaeae;
-  --text-muted: #8f8f8f;
-  --text-faint: #6a6a6a;
+  --text: #e2e2e2;
+  --text-body: #c4c4c4;
+  --text-muted: #a6a6a6;
+  --text-faint: #8a8a8a;
 
-  --accent: #4f8bff;
-  --accent-hover: #6f9fff;
-  --accent-active: #3f7be6;
-  --accent-soft: rgba(79, 139, 255, 0.14);
-  --accent-border: rgba(79, 139, 255, 0.45);
+  --accent: #276ef1;
+  --accent-hover: #4b8df8;
+  --accent-active: #1b54c4;
+  --accent-soft: rgba(39, 110, 241, 0.14);
+  --accent-border: rgba(39, 110, 241, 0.5);
+  --link: #5c9bff;
   --on-accent: #ffffff;
 
-  --success: #54d483;
-  --success-soft: rgba(84, 212, 131, 0.12);
-  --warn: #f4b434;
-  --warn-soft: rgba(244, 180, 52, 0.12);
-  --danger: #ed5a5a;
-  --danger-hover: #ff7373;
-  --danger-soft: rgba(237, 90, 90, 0.12);
+  --btn-primary-bg: #ffffff;
+  --btn-primary-bg-hover: #e2e2e2;
+  --btn-primary-bg-active: #c7c7c7;
+  --btn-primary-fg: #141414;
 
-  --shadow-sm: 0 0 0 1px rgba(255, 255, 255, 0.06);
-  --shadow-md:
-    0 0 0 1px rgba(255, 255, 255, 0.1), 0 1px 1px rgba(0, 0, 0, 0.3),
-    0 2px 4px -1px rgba(0, 0, 0, 0.35), 0 6px 12px -4px rgba(0, 0, 0, 0.45);
-  --shadow-lg:
-    0 0 0 1px rgba(255, 255, 255, 0.1), 0 2px 4px rgba(0, 0, 0, 0.4),
-    0 18px 44px -12px rgba(0, 0, 0, 0.7);
-  --backdrop: rgba(0, 0, 0, 0.62);
+  --success: #2eae6b;
+  --success-soft: rgba(4, 136, 72, 0.2);
+  --warn: #ffc043;
+  --warn-soft: rgba(255, 192, 67, 0.14);
+  --danger: #ff5a4f;
+  --danger-hover: #ff7a70;
+  --danger-soft: rgba(225, 25, 0, 0.16);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.55);
+  --backdrop: rgba(0, 0, 0, 0.66);
+
+  --sidebar-bg: #141414;
+  --sidebar-border: #2e2e2e;
+  --sidebar-text: #a6a6a6;
+  --sidebar-text-strong: #ffffff;
+  --sidebar-hover: #1f1f1f;
+  --sidebar-active: #ffffff;
+  --sidebar-active-fg: #141414;
+  --sidebar-indicator: transparent;
+
+  --filter-panel-bg: #1f1f1f;
+  --filter-panel-border: #2e2e2e;
+  --filter-label: #a6a6a6;
+  --filter-field-bg: #2e2e2e;
+  --filter-field-text: #e2e2e2;
+  --filter-action: #a6a6a6;
+  --filter-action-hover: #ffffff;
+  --filter-focus: #7bb0ff;
+  --filter-divider: rgba(255, 255, 255, 0.12);
+  --filter-switch-track: rgba(255, 255, 255, 0.2);
+  --filter-hover-bg: rgba(255, 255, 255, 0.1);
+  --filter-icon: #8a8a8a;
+
+  --hero-bg: #1f1f1f;
+  --hero-border: #2e2e2e;
+  --hero-fg: #e2e2e2;
+  --hero-muted: #a6a6a6;
+  --hero-tile: rgba(255, 255, 255, 0.06);
+  --hero-tile-hover: rgba(255, 255, 255, 0.1);
+  --hero-tile-active-bg: #ffffff;
+  --hero-tile-active-fg: #141414;
+  --hero-icon-bg: rgba(39, 110, 241, 0.18);
+  --hero-icon-fg: #7bb0ff;
 }
 
 *,
@@ -150,7 +223,9 @@ h2,
 h3,
 h4 {
   margin: 0;
+  font-family: var(--font-sans);
   font-weight: 600;
+  letter-spacing: -0.02em;
   color: var(--text);
   text-wrap: balance;
 }
@@ -160,7 +235,7 @@ p {
 }
 
 a {
-  color: var(--accent);
+  color: var(--text);
   text-decoration: none;
   transition: color var(--duration) var(--ease);
 }
@@ -189,8 +264,8 @@ button:disabled {
 code,
 kbd,
 .mono {
-  font-family: var(--font-mono);
-  font-size: 0.92em;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
 }
 
 ::selection {

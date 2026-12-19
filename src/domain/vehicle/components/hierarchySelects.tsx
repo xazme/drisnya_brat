@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { Select } from '../../../components/ui/Select'
+import { Combobox } from '../../../components/ui/Combobox'
 import type { SelectOption } from '../../../components/ui/Select'
 import { SCOPE_PARAMS } from '../../../catalog/components/selectHelpers'
 import type { LookupSelectProps } from '../../../catalog/components/selectHelpers'
@@ -18,7 +18,7 @@ export function BrandSelect({ scope = 'active', value, onChange, placeholder, ..
     [data],
   )
   return (
-    <Select
+    <Combobox
       options={options}
       placeholder={placeholder ?? (scope === 'active' ? 'Выберите марку…' : 'Все марки')}
       value={value}
@@ -47,7 +47,7 @@ export function ModelSelect({
     [data],
   )
   return (
-    <Select
+    <Combobox
       options={options}
       placeholder={
         carBrandId
@@ -81,7 +81,7 @@ export function GenerationSelect({
     [data],
   )
   return (
-    <Select
+    <Combobox
       options={options}
       placeholder={
         brandModelId
@@ -115,7 +115,7 @@ export function BodySelect({
     [data],
   )
   return (
-    <Select
+    <Combobox
       options={options}
       placeholder={
         modelGenerationId

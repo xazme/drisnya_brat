@@ -32,7 +32,6 @@ export function DeleteButton<L extends LookupBase>({ item, actions, size, classN
   return (
     <Button
       icon="trash"
-      variant="ghost"
       size={size}
       className={className ? `btn--danger-text ${className}` : 'btn--danger-text'}
       loading={pending}

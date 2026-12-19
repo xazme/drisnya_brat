@@ -1,8 +1,8 @@
 import type { UseQueryResult } from '@tanstack/react-query'
 import type { ApiError } from '../../../core/api/client'
-import { useCatalogItem, useCatalogList } from '../../../catalog/api/queries'
+import { useCatalogInfiniteList, useCatalogItem, useCatalogList } from '../../../catalog/api/queries'
 import type { CatalogListOptions } from '../../../catalog/api/queries'
-import type { Details, ListParamsFor, ListResult, ResourceKey } from './types'
+import type { Details, ListParamsFor, ListResult, Lookup, ResourceKey } from './types'
 
 export type ListQuery<K extends ResourceKey> = UseQueryResult<ListResult<K>, ApiError>
 export type ItemQuery<K extends ResourceKey> = UseQueryResult<Details<K> | undefined, ApiError>
@@ -50,3 +50,10 @@ export const useVehiclePartCompatibilities = (
   useList('vehicle-part-compatibilities', params, cursorListOptions)
 export const useVehiclePartCompatibility = (id: string | undefined): ItemQuery<'vehicle-part-compatibilities'> =>
   useItem('vehicle-part-compatibilities', id)
+
+// Infinite scroll для справочников: накапливает страницы по курсору
+export const usePartNamesInfinite = (params: Omit<ListParamsFor<'part-names'>, 'cursor'> = {}) =>
+  useCatalogInfiniteList<Lookup<'part-names'>, Omit<ListParamsFor<'part-names'>, 'cursor'>>('part-names', params)
+
+export const useOemsInfinite = (params: Omit<ListParamsFor<'oems'>, 'cursor'> = {}) =>
+  useCatalogInfiniteList<Lookup<'oems'>, Omit<ListParamsFor<'oems'>, 'cursor'>>('oems', params)

@@ -11,6 +11,7 @@ export const catalogApi = {
     apiGet<T>(`${API_BASE}/${resource}`, params),
   get: <T = unknown>(resource: string, id: string): Promise<T> => apiGet<T>(`${API_BASE}/${resource}/${id}`),
   create: (resource: string, body: unknown): Promise<IdResponse> => apiPost<IdResponse>(`${API_BASE}/${resource}`, body),
+  post: <T = IdResponse>(resource: string, body: unknown): Promise<T> => apiPost<T>(`${API_BASE}/${resource}`, body),
   remove: (resource: string, id: string): Promise<void> => apiDelete(`${API_BASE}/${resource}/${id}`),
   recover: (resource: string, id: string): Promise<void> => apiPatch<void>(`${API_BASE}/${resource}/${id}/recover`),
   change: (resource: string, id: string, operation: string, body: object): Promise<void> =>

@@ -51,14 +51,9 @@ export function VehiclePartsTable({
       key: 'partName',
       header: 'Запчасть',
       render: (part) => (
-        <span className="cell-stack">
-          <Link to={paths.part(part.id)} className="cell-title">
-            {part.partName}
-          </Link>
-          <span className="cell-sub">
-            Префикс артикула: <span className="mono">{part.articlePrefix}</span>
-          </span>
-        </span>
+        <Link to={paths.part(part.id)} className="cell-title">
+          {part.partName}
+        </Link>
       ),
     },
     {

@@ -12,12 +12,14 @@ export interface PageHeaderProps {
 export function PageHeader({ title, subtitle, crumbs, actions }: PageHeaderProps) {
   return (
     <header className="page-header">
-      <div className="page-header__main">
-        {crumbs ? <Breadcrumbs items={crumbs} /> : null}
-        <h1>{title}</h1>
-        {subtitle ? <div className="page-header__sub">{subtitle}</div> : null}
+      {crumbs ? <Breadcrumbs items={crumbs} /> : null}
+      <div className="page-header__row">
+        <div className="page-header__main">
+          <h1>{title}</h1>
+          {subtitle ? <div className="page-header__sub">{subtitle}</div> : null}
+        </div>
+        {actions ? <div className="page-header__actions">{actions}</div> : null}
       </div>
-      {actions ? <div className="page-header__actions">{actions}</div> : null}
     </header>
   )
 }

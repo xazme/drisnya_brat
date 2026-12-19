@@ -8,10 +8,12 @@ import type { EntityActionsApi } from './useEntityActions'
 export interface VehiclePartsSectionProps {
   query: Omit<VehiclePartListParams, 'cursor'>
   actions: EntityActionsApi<VehiclePartLookup>
+  size: number
+  onSizeChange: (value: string) => void
   onOpen: (part: VehiclePartLookup) => void
 }
 
-export function VehiclePartsSection({ query, actions, onOpen }: VehiclePartsSectionProps) {
+export function VehiclePartsSection({ query, actions, size, onSizeChange, onOpen }: VehiclePartsSectionProps) {
   const pager = useCursorStack()
   const vehicles = useVehicleParts({ ...query, cursor: pager.cursor })
 
@@ -25,6 +27,8 @@ export function VehiclePartsSection({ query, actions, onOpen }: VehiclePartsSect
       error={vehicles.error}
       onRetry={vehicles.refetch}
       labels={['запчасть', 'запчасти', 'запчастей']}
+      size={size}
+      onSizeChange={onSizeChange}
       renderTable={(items, queries) => (
         <VehiclePartsTable items={items} {...queries} actions={actions} onOpen={onOpen} />
       )}

@@ -26,11 +26,11 @@ export function createCarsCatalog(sections: readonly VehicleDetailSection[] = []
     id: 'cars',
     title: 'Автомобили',
     nav: [
-      { to: paths.brands(), label: 'Марки автомобилей', match: /^\/cars\/(brands|models|generations|bodies)/ },
-      { to: paths.vehicles(), label: 'Автомобили', match: /^\/cars\/vehicles/ },
-      { to: paths.engines(), label: 'Двигатели', match: /^\/cars\/engines/ },
-      { to: paths.gearboxes(), label: 'Коробки передач', match: /^\/cars\/gearboxes/ },
-      { to: paths.powerTrains(), label: 'Силовые агрегаты', match: /^\/cars\/power-trains/ },
+      { to: paths.brands(), label: 'Марки и модели', icon: 'branch', match: /^\/cars\/(brands|models|generations|bodies)/ },
+      { to: paths.vehicles(), label: 'Автомобили', icon: 'car', match: /^\/cars\/vehicles/ },
+      { to: paths.engines(), label: 'Двигатели', icon: 'engine', match: /^\/cars\/engines/ },
+      { to: paths.gearboxes(), label: 'Коробки передач', icon: 'gearbox', match: /^\/cars\/gearboxes/ },
+      { to: paths.powerTrains(), label: 'Силовые агрегаты', icon: 'zap', match: /^\/cars\/power-trains/ },
     ],
     routes: [
       { path: '/cars', element: <Navigate to={paths.brands()} /> },

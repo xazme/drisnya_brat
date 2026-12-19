@@ -1,18 +1,18 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { usePageTitle, useSearchParams } from '../../../core/router/routing'
-import { usePartNames } from '../api/queries'
+import { cursorPagesItems } from '../../../catalog/api/queries'
+import { InfiniteListSection } from '../../../catalog/components/InfiniteListSection'
+import { usePartNamesInfinite } from '../api/queries'
 import type { ListParamsFor, PartNameLookup } from '../api/types'
 import { PartNameForm } from '../components/forms/PartNameForm'
 import { PartNamesTable } from '../components/tables/PartNamesTable'
 import { useEntityActions } from '../components/useEntityActions'
 import type { EntityActionsApi } from '../components/useEntityActions'
-import { CursorListSection } from '../../../catalog/components/CursorListSection'
 import { Button } from '../../../components/ui/Button'
 import { PageHeader } from '../../../components/ui/PageHeader'
 import { SearchInput } from '../../../components/ui/SearchInput'
 import { Switch } from '../../../components/ui/Switch'
-import { useCursorStack } from '../../../lib/useCursorStack'
 
 // Справочник названий запчастей: название и числовой префикс артикула
 export default function PartNamesPage() {
@@ -32,7 +32,7 @@ export default function PartNamesPage() {
     <div className="page">
       <PageHeader
         title="Названия запчастей"
-        subtitle="Справочник названий запчастей и числовых префиксов артикулов"
+        subtitle="Справочник названий запчастей"
         actions={
           <Button variant="primary" icon="plus" onClick={() => setDialog({})}>
             Добавить название
@@ -74,21 +74,23 @@ interface PartNamesSectionProps {
 }
 
 function PartNamesSection({ query, actions, onCreate }: PartNamesSectionProps) {
-  const pager = useCursorStack()
-  const partNames = usePartNames({ ...query, cursor: pager.cursor })
+  const partNames = usePartNamesInfinite(query)
+  const items = cursorPagesItems(partNames.data)
 
   return (
-    <CursorListSection
-      pager={pager}
-      data={partNames.data}
+    <InfiniteListSection
+      items={items}
       isPending={partNames.isPending}
       isFetching={partNames.isFetching}
-      isPlaceholderData={partNames.isPlaceholderData}
       error={partNames.error}
       onRetry={partNames.refetch}
+      hasNextPage={Boolean(partNames.hasNextPage)}
+      isFetchingNextPage={partNames.isFetchingNextPage}
+      fetchNextPage={partNames.fetchNextPage}
+      isFetchNextPageError={partNames.isFetchNextPageError}
       labels={['название', 'названия', 'названий']}
-      renderTable={(items, queries) => (
-        <PartNamesTable items={items} {...queries} actions={actions} onCreate={onCreate} />
+      renderTable={(rows, queries) => (
+        <PartNamesTable items={rows} {...queries} actions={actions} onCreate={onCreate} />
       )}
     />
   )

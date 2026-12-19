@@ -1,4 +1,4 @@
-import type { SelectProps } from '../../components/ui/Select'
+import type { ComboboxProps } from '../../components/ui/Combobox'
 
 // scope: 'active' — только действующие (для форм), 'all' — включая удалённые (для фильтров)
 export type LookupScope = 'active' | 'all'
@@ -8,7 +8,7 @@ export const SCOPE_PARAMS: Record<LookupScope, { includeDeleted: boolean }> = {
   all: { includeDeleted: true },
 }
 
-export interface LookupSelectProps extends Omit<SelectProps, 'options'> {
+export interface LookupSelectProps extends Omit<ComboboxProps, 'options'> {
   scope?: LookupScope
 }
 

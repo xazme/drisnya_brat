@@ -4,25 +4,25 @@ import { useRouter } from '../core/router/routing'
 import { CATALOGS, HOME_PATH, routes } from './routes'
 import NotFoundPage from '../pages/NotFoundPage'
 import { IconButton } from '../components/ui/Button'
+import { Icon } from '../components/ui/Icon'
+import type { IconName } from '../components/ui/Icon'
 import { ThemeSwitch } from '../components/ui/ThemeSwitch'
 import { cx } from '../lib/cx'
 
-// Плоский список пунктов меню с номерами: раздел каталога → пункты с индексом [01], [02]…
+// Плоский список пунктов меню: раздел каталога → пункты с иконками
 const navItems: Array<
   | { section: true; label: string }
-  | { section: false; label: string; to: string; match: RegExp; index: string }
+  | { section: false; label: string; to: string; match: RegExp; icon: IconName }
 > = []
-let navCounter = 0
 for (const catalog of CATALOGS) {
   navItems.push({ section: true, label: catalog.title })
   for (const item of catalog.nav) {
-    navCounter += 1
     navItems.push({
       section: false,
       label: item.label,
       to: item.to,
       match: item.match,
-      index: String(navCounter).padStart(2, '0'),
+      icon: item.icon ?? 'circle-dot',
     })
   }
 }
@@ -47,36 +47,42 @@ export default function App() {
       ) : null}
       <aside className={cx('sidebar', menuOpen && 'is-open')} aria-label="Разделы">
         <div className="sidebar__brand">
-          <svg className="sidebar__logo" viewBox="0 0 32 32" aria-hidden="true" fill="none">
-            <rect x="3" y="3" width="26" height="26" rx="5" stroke="currentColor" strokeWidth="2.5" />
-            <rect x="11" y="11" width="10" height="10" rx="1.5" fill="currentColor" opacity=".55" />
-          </svg>
-          <Link to="/" className="sidebar__brand-text">
-            Продуктизация
-            <small>Каталоги</small>
+          <Link
+            to="/"
+            className="sidebar__brand-link"
+            data-tooltip="Продуктизация — каталоги"
+            aria-label="Продуктизация — каталоги"
+          >
+            <svg className="sidebar__logo" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+              <rect x="3" y="3" width="26" height="26" rx="5" stroke="currentColor" strokeWidth="2.5" />
+              <rect x="11" y="11" width="10" height="10" rx="1.5" fill="currentColor" opacity=".55" />
+            </svg>
+            <span className="sidebar__brand-text">
+              Продуктизация
+              <small>Каталоги</small>
+            </span>
           </Link>
           <IconButton icon="close" label="Закрыть меню" className="sidebar__close" onClick={() => setMenuOpen(false)} />
         </div>
-        {/* Разделы меню — по одному на каталог; заполняются из реестра CATALOGS.
-            Нумерация [01]… сквозная по всем каталогам, чтобы адреса разделов читались как индекс */}
+        {/* Разделы меню — по одному на каталог; заполняются из реестра CATALOGS */}
         <nav className="sidebar__nav" aria-label="Основная навигация">
           {navItems.map((item) =>
             item.section ? (
-              <div key={`section-${item.label}`} className="sidebar__section">
-                {item.label}
+              <div key={`section-${item.label}`} className="sidebar__section" role="presentation">
+                <span className="sidebar__section-text">{item.label}</span>
               </div>
             ) : (
               <Link
                 key={item.to}
                 to={item.to}
                 className="nav-link"
+                data-tooltip={item.label}
+                aria-label={item.label}
                 aria-current={item.match.test(pathname) ? 'page' : undefined}
                 onClick={() => setMenuOpen(false)}
               >
-                <span className="nav-link__index" aria-hidden="true">
-                  [{item.index}]
-                </span>
-                {item.label}
+                <Icon name={item.icon} size={24} />
+                <span className="nav-link__label">{item.label}</span>
               </Link>
             ),
           )}
@@ -95,7 +101,7 @@ export default function App() {
         <main className="content" id="main">
           <RouteOutlet
             routes={routes}
-            notFound={<NotFoundPage homeTo={HOME_PATH} homeLabel="Перейти к маркам автомобилей" />}
+            notFound={<NotFoundPage homeTo={HOME_PATH} homeLabel="Перейти к маркам и моделям" />}
           />
         </main>
       </div>

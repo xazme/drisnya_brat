@@ -7,6 +7,7 @@ import type {
   FuelInjectionSystem,
   FuelType,
   GearboxType,
+  MarketSpec,
   WheelDrive,
   WheelPosition,
 } from '../../../domain/vehicle/enums'
@@ -50,6 +51,7 @@ export type {
   FuelInjectionSystem,
   FuelType,
   GearboxType,
+  MarketSpec,
   WheelDrive,
   WheelPosition,
 } from '../../../domain/vehicle/enums'
@@ -131,6 +133,7 @@ export interface CreateGenerationBodyRequest {
 export interface CreateVehicleSpecRequest {
   generationBodyId: string
   wheelPosition: WheelPosition
+  marketSpec: MarketSpec
 }
 
 export interface CreateEngineRequest {

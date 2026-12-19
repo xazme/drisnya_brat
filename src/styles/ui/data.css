@@ -9,10 +9,10 @@
   border: 1px solid var(--border);
   background: transparent;
   color: var(--text-muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--fs-micro);
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  font-weight: 600;
+  letter-spacing: 0;
   line-height: 1;
   white-space: nowrap;
 }
@@ -38,6 +38,7 @@
 }
 .badge--neutral {
   border-color: var(--border);
+  background: var(--surface-2);
 }
 .badge--outline {
   border-color: var(--border-strong);
@@ -53,11 +54,11 @@
 .code {
   display: inline-block;
   padding: 1px 6px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-xs);
   border: 1px solid var(--border);
   background: var(--surface-2);
   color: var(--text-muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--fs-meta);
   line-height: 1.5;
   white-space: nowrap;
@@ -81,29 +82,35 @@
   position: sticky;
   top: 0;
   z-index: 1;
-  padding: 8px 12px;
+  padding: 12px 16px;
   text-align: left;
   vertical-align: bottom;
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
   white-space: nowrap;
-  color: var(--text-faint);
-  background: var(--surface-2);
+  color: var(--text-muted);
+  background: var(--surface);
   border-bottom: 1px solid var(--border);
 }
 .tbl td {
-  padding: 8px 12px;
+  padding: 14px 16px;
   vertical-align: middle;
   border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
   transition: background-color var(--duration-fast) var(--ease);
 }
 .tbl tbody tr:last-child td {
   border-bottom: none;
 }
 .tbl tbody tr:hover td {
+  background: var(--surface-2);
+}
+.list-panel .tbl tbody tr:hover td {
   background: var(--surface-2);
 }
 .tbl tr.is-clickable {
@@ -115,7 +122,9 @@
 .tbl tr.is-deleted .cell-title {
   color: var(--text-muted);
 }
-.tbl__num {
+.tbl__num,
+.tbl th.tbl__num,
+.tbl td.tbl__num {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
@@ -165,13 +174,22 @@
 }
 .cell-title {
   display: block;
-  font-weight: 500;
+  font-size: inherit;
+  font-weight: inherit;
   color: var(--text);
+}
+/* Ссылки внутри таблиц — в цвет текста, акцент только при наведении */
+.tbl a {
+  color: var(--text);
+}
+.tbl a:hover {
+  text-decoration: underline;
 }
 .cell-sub {
   display: block;
   margin-top: 1px;
   font-size: 12px;
+  font-weight: 400;
   color: var(--text-faint);
 }
 .cell-stack {
@@ -200,6 +218,7 @@
   margin-bottom: 6px;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
+  background: var(--surface-2);
   color: var(--text-faint);
 }
 .empty__title {
@@ -214,6 +233,58 @@
 }
 .empty__action {
   margin-top: 10px;
+}
+/* В таблицах пустое состояние — компактной горизонтальной полосой */
+.tbl__empty .empty,
+.empty--compact {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'icon title action'
+    'icon desc action';
+  align-items: center;
+  justify-content: stretch;
+  gap: 2px 12px;
+  padding: 14px 16px;
+  text-align: left;
+}
+.tbl__empty .empty__icon,
+.empty--compact .empty__icon {
+  grid-area: icon;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+}
+.tbl__empty .empty__title,
+.empty--compact .empty__title {
+  grid-area: title;
+  align-self: end;
+}
+.tbl__empty .empty__desc,
+.empty--compact .empty__desc {
+  grid-area: desc;
+  max-width: 72ch;
+  align-self: start;
+  font-size: 12px;
+}
+.tbl__empty .empty__action,
+.empty--compact .empty__action {
+  grid-area: action;
+  margin: 0;
+}
+@media (max-width: 640px) {
+  .tbl__empty .empty,
+  .empty--compact {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'icon title'
+      'icon desc'
+      'action action';
+  }
+  .tbl__empty .empty__action,
+  .empty--compact .empty__action {
+    margin-top: 8px;
+  }
 }
 
 /* Предупреждение / ошибка */
@@ -272,7 +343,7 @@
   flex-wrap: wrap;
   gap: 2px;
   min-width: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--fs-meta);
   color: var(--text-faint);
 }
@@ -298,16 +369,10 @@
   max-width: 260px;
   padding: 2px 6px;
   color: var(--text);
-  font-weight: 500;
+  font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-.crumbs__skel {
-  display: inline-block;
-  width: 72px;
-  height: 11px;
-  margin: 0 6px;
 }
 
 /* Постраничная навигация */
@@ -315,13 +380,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
   margin-top: 10px;
   padding: 8px 12px;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--surface);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--fs-meta);
   color: var(--text-muted);
 }
@@ -334,13 +400,62 @@
 .pager__nav {
   display: flex;
   align-items: center;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.pager--top,
+.pager--bottom {
+  margin-top: 0;
+}
+.pager__select {
+  width: 136px;
+}
+.pager__size {
+  width: 168px;
+  margin-right: 8px;
+}
+.pager__step {
+  width: 32px;
+  padding: 0;
+}
+.pager__size .select,
+.pager__select .select {
+  height: 32px;
+  border-color: transparent;
+  background: transparent;
+  font-size: 13px;
+}
+.pager__size .select {
+  padding: 0 26px 0 8px;
+}
+.pager__size .select:hover:not(:disabled),
+.pager__select .select:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--surface-2);
+}
+.pager__size .select:focus-visible,
+.pager__select .select:focus-visible {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+.pager__select .select {
+  padding: 0 26px 0 8px;
+  font-weight: 500;
+  color: var(--text);
 }
 .pager__page {
-  min-width: 48px;
-  text-align: center;
-  color: var(--text);
-  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 .pager .btn {

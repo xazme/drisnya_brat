@@ -55,6 +55,8 @@ export default function VehiclesPage() {
         key={JSON.stringify(query)}
         query={query}
         actions={actions}
+        size={size}
+        onSizeChange={(value) => setParams({ size: value })}
         onOpen={(vehicle) => navigate(paths.vehicle(vehicle.id))}
       />
 
@@ -73,10 +75,12 @@ export default function VehiclesPage() {
 interface VehiclesSectionProps {
   query: Omit<VehicleListParams, 'cursor'>
   actions: EntityActionsApi<VehicleLookup>
+  size: number
+  onSizeChange: (value: string) => void
   onOpen: (vehicle: VehicleLookup) => void
 }
 
-function VehiclesSection({ query, actions, onOpen }: VehiclesSectionProps) {
+function VehiclesSection({ query, actions, size, onSizeChange, onOpen }: VehiclesSectionProps) {
   const pager = useCursorStack()
   const vehicles = useVehicles({ ...query, cursor: pager.cursor })
 
@@ -90,6 +94,8 @@ function VehiclesSection({ query, actions, onOpen }: VehiclesSectionProps) {
       error={vehicles.error}
       onRetry={vehicles.refetch}
       labels={['автомобиль', 'автомобиля', 'автомобилей']}
+      size={size}
+      onSizeChange={onSizeChange}
       renderTable={(items, queries) => (
         <VehiclesTable items={items} {...queries} actions={actions} onOpen={onOpen} />
       )}

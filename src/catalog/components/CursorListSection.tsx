@@ -14,10 +14,12 @@ export interface CursorListSectionProps<T extends { id: string }> {
   error?: Error | null
   onRetry?: () => void
   labels: readonly [one: string, few: string, many: string]
+  size?: number
+  onSizeChange?: (size: string) => void
   renderTable: (items: readonly T[] | undefined, queries: TableQueries) => ReactNode
 }
 
-// Таблица курсорного списка + пагинация с общим подсчётом и состояниями загрузки
+// Таблица курсорного списка + пагинация сверху и снизу: выбор открытых страниц и переходы
 export function CursorListSection<T extends { id: string }>({
   pager,
   data,
@@ -27,6 +29,8 @@ export function CursorListSection<T extends { id: string }>({
   error,
   onRetry,
   labels,
+  size,
+  onSizeChange,
   renderTable,
 }: CursorListSectionProps<T>) {
   const hasNext = Boolean(data?.hasNext && data.nextCursor)
@@ -35,19 +39,24 @@ export function CursorListSection<T extends { id: string }>({
       ? `${formatCount(data.items.length, labels)} на странице`
       : 'На этой странице ничего нет'
     : undefined
+  const pagerProps = {
+    page: pager.page,
+    maxPage: pager.maxPage,
+    canPrev: pager.canPrev,
+    canNext: hasNext,
+    isPending: isPlaceholderData,
+    onPrev: pager.goPrev,
+    onNext: () => pager.goNext(data?.nextCursor),
+    onPageChange: pager.goToPage,
+    summary,
+    size,
+    onSizeChange,
+  }
 
   return (
-    <>
+    <div className="list-panel">
+      <Pager className="pager--top" {...pagerProps} />
       {renderTable(data?.items, { isLoading: isPending, isFetching, error, onRetry })}
-      <Pager
-        page={pager.page}
-        canPrev={pager.canPrev}
-        canNext={hasNext}
-        isPending={isPlaceholderData}
-        onPrev={pager.goPrev}
-        onNext={() => pager.goNext(data?.nextCursor)}
-        summary={summary}
-      />
-    </>
+    </div>
   )
 }

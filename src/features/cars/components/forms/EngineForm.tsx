@@ -4,9 +4,11 @@ import type { ChangePatch } from '../../api/resources'
 import { enumOptions } from '../../api/types'
 import type {
   CarBrandLookup,
+  CreateEngineRequest,
   EngineLookup,
   FuelInjectionSystem,
   FuelType,
+  IdResponse,
 } from '../../api/types'
 import { useFormState } from '../../../../lib/useForm'
 import { focusFirstError, isEmpty, required, validate } from '../../../../lib/validate'
@@ -36,11 +38,18 @@ export interface EngineFormProps {
   engine?: EngineLookup
   brand?: CarBrandLookup
   onClose: () => void
+  onCreated?: (created: IdResponse, body: CreateEngineRequest) => void
 }
 
-export function EngineForm({ engine, brand, onClose }: EngineFormProps) {
+export function EngineForm({ engine, brand, onClose, onCreated }: EngineFormProps) {
   const isEdit = Boolean(engine)
-  const create = useCreateResource('engines', { silentError: true, onSuccess: onClose })
+  const create = useCreateResource('engines', {
+    silentError: true,
+    onSuccess: (created, body) => {
+      onCreated?.(created, body)
+      onClose()
+    },
+  })
   const change = useChangeResource('engines', { silentError: true, onSuccess: onClose })
   const form = useFormState<Values>({
     carBrandId: engine?.carBrandId ?? brand?.id ?? '',

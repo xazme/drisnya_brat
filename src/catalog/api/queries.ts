@@ -1,9 +1,9 @@
-import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query'
-import type { UseQueryOptions, UseQueryResult } from '@tanstack/react-query'
+import { keepPreviousData, useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query'
+import type { InfiniteData, UseInfiniteQueryResult, UseQueryOptions, UseQueryResult } from '@tanstack/react-query'
 import { ApiError } from '../../core/api/client'
 import { catalogApi } from './client'
 import { findInResourceCache } from './cache'
-import type { LookupBase } from './types'
+import type { CursorPage, LookupBase } from './types'
 
 const LIST_STALE_TIME = 60_000
 const ITEM_STALE_TIME = 5 * 60_000
@@ -52,4 +52,37 @@ export function useCatalogItem<T extends LookupBase>(
     placeholderData: () => (id ? findInResourceCache<T>(queryClient, resource, id) : undefined),
   }
   return useQuery(options as unknown as UseQueryOptions<T, ApiError, T | undefined>)
+}
+
+export interface CatalogInfiniteListOptions {
+  enabled?: boolean
+  staleTime?: number
+}
+
+export type CatalogInfiniteData<T> = InfiniteData<CursorPage<T>, string | undefined>
+
+// Бесконечный список на курсорной пагинации: страницы накапливаются через useInfiniteQuery
+export function useCatalogInfiniteList<T extends LookupBase, P extends object>(
+  resource: string,
+  params: P,
+  options: CatalogInfiniteListOptions = {},
+): UseInfiniteQueryResult<CatalogInfiniteData<T>, ApiError> {
+  return useInfiniteQuery<
+    CursorPage<T>,
+    ApiError,
+    InfiniteData<CursorPage<T>, string | undefined>,
+    readonly unknown[],
+    string | undefined
+  >({
+    queryKey: [resource, 'infinite', params],
+    queryFn: ({ pageParam }) => catalogApi.list<CursorPage<T>>(resource, { ...params, cursor: pageParam }),
+    initialPageParam: undefined,
+    getNextPageParam: (lastPage) => (lastPage.hasNext ? (lastPage.nextCursor ?? undefined) : undefined),
+    staleTime: options.staleTime ?? LIST_STALE_TIME,
+    enabled: options.enabled,
+  })
+}
+
+export function cursorPagesItems<T>(data: CatalogInfiniteData<T> | undefined): T[] | undefined {
+  return data ? data.pages.flatMap((page) => page.items) : undefined
 }

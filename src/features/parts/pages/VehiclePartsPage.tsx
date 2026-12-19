@@ -63,6 +63,8 @@ export default function VehiclePartsPage() {
         key={JSON.stringify(query)}
         query={query}
         actions={actions}
+        size={size}
+        onSizeChange={(value) => setParams({ size: value })}
         onOpen={(part) => navigate(paths.part(part.id))}
       />
 

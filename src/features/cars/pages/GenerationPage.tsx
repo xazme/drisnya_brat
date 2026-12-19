@@ -45,10 +45,10 @@ export default function GenerationPage() {
 
   const g = generation.data
   const crumbs: Crumb[] = [
-    { label: 'Марки автомобилей', to: paths.brands() },
-    { label: brand.data?.name ?? 'Марка', to: brand.data ? paths.brand(brand.data.id) : undefined, loading: brand.isPending },
-    { label: model.data?.name ?? 'Модель', to: model.data ? paths.model(model.data.id) : undefined, loading: model.isPending },
-    { label: g?.name ?? 'Поколение', loading: generation.isPending },
+    { label: 'Марки и модели', to: paths.brands() },
+    { label: brand.data?.name ?? 'Марка', to: brand.data ? paths.brand(brand.data.id) : undefined },
+    { label: model.data?.name ?? 'Модель', to: model.data ? paths.model(model.data.id) : undefined },
+    { label: g?.name ?? 'Поколение' },
   ]
 
   return (
@@ -62,9 +62,7 @@ export default function GenerationPage() {
               {g.isRestyling ? <Badge tone="accent">Рестайлинг</Badge> : null}
               <StatusBadge resource="model-generations" isDeleted={g.isDeleted} />
             </>
-          ) : (
-            <span className="skeleton page-header__title-skel" aria-hidden="true" />
-          )
+          ) : null
         }
         subtitle={g ? `Годы выпуска: ${formatYears(g.startYear, g.endYear)}` : undefined}
         actions={

@@ -75,6 +75,22 @@ export const WHEEL_POSITIONS = [
   ['RIGHT', 'Правый руль'],
 ] as const
 
+export const MARKET_SPECS = [
+  ['USDM', 'США (USDM)'],
+  ['JDM', 'Япония (JDM)'],
+  ['EDM', 'Европа (EDM)'],
+  ['UKDM', 'Великобритания (UKDM)'],
+  ['KDM', 'Корея (KDM)'],
+  ['CDM', 'Китай (CDM)'],
+  ['GCC', 'Персидский залив (GCC)'],
+  ['ADM', 'Австралия (ADM)'],
+  ['GDM', 'Германия (GDM)'],
+  ['RUS', 'Россия (RUS)'],
+  ['LATAM', 'Латинская Америка (LATAM)'],
+  ['IND', 'Индия (IND)'],
+  ['ZAF', 'ЮАР (ZAF)'],
+] as const
+
 export const ENUMS = {
   bodyType: BODY_TYPES,
   gearboxType: GEARBOX_TYPES,
@@ -82,6 +98,7 @@ export const ENUMS = {
   fuelInjectionSystem: FUEL_INJECTION_SYSTEMS,
   wheelDrive: WHEEL_DRIVES,
   wheelPosition: WHEEL_POSITIONS,
+  marketSpec: MARKET_SPECS,
 } as const
 
 export type EnumKind = keyof typeof ENUMS
@@ -93,6 +110,7 @@ export type FuelType = EnumValue<'fuelType'>
 export type FuelInjectionSystem = EnumValue<'fuelInjectionSystem'>
 export type WheelDrive = EnumValue<'wheelDrive'>
 export type WheelPosition = EnumValue<'wheelPosition'>
+export type MarketSpec = EnumValue<'marketSpec'>
 
 const LABELS: Record<EnumKind, ReadonlyMap<string, string>> = Object.fromEntries(
   (Object.entries(ENUMS) as [EnumKind, readonly (readonly [string, string])[]][]).map(([kind, entries]) => [

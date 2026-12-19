@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { cx } from '../../lib/cx'
 import { DASH } from '../../lib/format'
 import { EmptyState } from './EmptyState'
+import { Spinner } from './Button'
 import { ErrorBlock } from './Alert'
 
 export interface TableRow {
@@ -30,28 +31,11 @@ export interface DataTableProps<T extends TableRow> extends TableQueries {
   columns: readonly DataColumn<T>[]
   rows: readonly T[] | undefined
   onRowClick?: (row: T) => void
-  loadingRows?: number
   empty?: ReactNode
   compact?: boolean
   rowClassName?: (row: T) => string | undefined
   className?: string
   label?: string
-}
-
-function SkeletonCell({ index }: { index: number }) {
-  return <span className="skeleton" style={{ display: 'block', width: `${42 + ((index * 37) % 44)}%` }} />
-}
-
-function SkeletonRows<T>({ columns, count }: { columns: readonly DataColumn<T>[]; count: number }) {
-  return Array.from({ length: count }, (_, rowIndex) => (
-    <tr key={`skeleton-${rowIndex}`} aria-hidden="true">
-      {columns.map((column, colIndex) => (
-        <td key={column.key}>
-          <SkeletonCell index={rowIndex + colIndex} />
-        </td>
-      ))}
-    </tr>
-  ))
 }
 
 function FullRow({ colSpan, children }: { colSpan: number; children: ReactNode }) {
@@ -72,7 +56,6 @@ export function DataTable<T extends TableRow>({
   isFetching,
   error,
   onRetry,
-  loadingRows = 6,
   empty,
   compact = false,
   rowClassName,
@@ -83,7 +66,15 @@ export function DataTable<T extends TableRow>({
   const clickable = typeof onRowClick === 'function'
 
   function renderBody(): ReactNode {
-    if (isLoading) return <SkeletonRows columns={columns} count={loadingRows} />
+    if (isLoading) {
+      return (
+        <FullRow colSpan={columns.length}>
+          <span className="inline">
+            <Spinner size={14} /> Загрузка…
+          </span>
+        </FullRow>
+      )
+    }
     if (error) {
       return (
         <FullRow colSpan={columns.length}>

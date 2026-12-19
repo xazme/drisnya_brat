@@ -1,24 +1,10 @@
+import { useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
-import { useCreatePartCompatibility } from '../../api/partLinkCreate'
+import { useCreatePartCompatibilities } from '../../api/partLinkCreate'
 import type { VehiclePartDetails, VehiclePartLookup } from '../../api/types'
-import { useVehicles } from '../../../../domain/vehicle/queries'
-import { VehicleCascadeFields } from '../../../../domain/vehicle/components/VehicleCascadeFields'
-import { useFormState } from '../../../../lib/useForm'
-import { focusFirstError, required, validate } from '../../../../lib/validate'
-import { Field } from '../../../../components/ui/Field'
-import { SearchInput } from '../../../../components/ui/SearchInput'
-import { VehicleSelect } from '../selects'
-import { vehicleFilterParams } from '../vehicleFilters'
+import type { VehicleLookup } from '../../../../domain/vehicle/types'
 import { FormDialog } from '../../../../components/ui/FormDialog'
-
-interface Values extends Record<string, unknown> {
-  carBrandId: string
-  brandModelId: string
-  modelGenerationId: string
-  generationBodyId: string
-  q: string
-  vehicleId: string
-}
+import { VehiclePicker } from '../VehiclePicker'
 
 export interface PartCompatibilityFormProps {
   part: VehiclePartLookup | VehiclePartDetails
@@ -26,89 +12,52 @@ export interface PartCompatibilityFormProps {
 }
 
 export function PartCompatibilityForm({ part, onClose }: PartCompatibilityFormProps) {
-  const create = useCreatePartCompatibility(part.id, { onSuccess: onClose })
-  const form = useFormState<Values>({
-    carBrandId: '',
-    brandModelId: '',
-    modelGenerationId: '',
-    generationBodyId: '',
-    q: '',
-    vehicleId: '',
-  })
-  const { values, setField, setFields, errors, setErrors } = form
-  const vehicles = useVehicles(
-    vehicleFilterParams({
-      carBrandId: values.carBrandId,
-      brandModelId: values.brandModelId,
-      modelGenerationId: values.modelGenerationId,
-      generationBodyId: values.generationBodyId,
-      q: values.q,
-    }),
+  const create = useCreatePartCompatibilities(part.id, { onSuccess: onClose })
+  const [selected, setSelected] = useState<VehicleLookup[]>([])
+  const [error, setError] = useState<string | undefined>()
+  const linkedIds = useMemo(
+    () => new Set(part.compatibilities.filter((link) => !link.isDeleted).map((link) => link.vehicleId)),
+    [part.compatibilities],
   )
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const nextErrors = validate(values, { vehicleId: [required('Выберите автомобиль')] })
-    if (Object.keys(nextErrors).length > 0) {
-      setErrors(nextErrors)
-      focusFirstError(nextErrors)
+    if (selected.length === 0) {
+      setError('Выберите хотя бы один автомобиль из списка')
       return
     }
-    const vehicle = vehicles.data?.items.find((item) => item.id === values.vehicleId)
-    create.mutate({ vehicleId: values.vehicleId, vehicle })
-  }
-
-  const filters = {
-    carBrandId: values.carBrandId,
-    brandModelId: values.brandModelId,
-    modelGenerationId: values.modelGenerationId,
-    generationBodyId: values.generationBodyId,
-    q: values.q,
+    if (selected.length > 500) {
+      setError('За один раз можно добавить не более 500 автомобилей')
+      return
+    }
+    const alreadyLinked = selected.find((vehicle) => linkedIds.has(vehicle.id))
+    if (alreadyLinked) {
+      setError(`Автомобиль «${alreadyLinked.carBrandName} ${alreadyLinked.brandModelName}» уже добавлен в совместимые`)
+      return
+    }
+    create.mutate({ vehicles: selected })
   }
 
   return (
     <FormDialog
       title="Добавить совместимый автомобиль"
-      description={`Запчасть: ${part.partName}. Уточните автомобиль фильтрами или поиском`}
+      description={`Запчасть: ${part.partName}. Найдите автомобили по фильтрам и выберите один или несколько`}
       onClose={onClose}
       onSubmit={handleSubmit}
-      submitLabel="Добавить"
+      submitLabel={selected.length > 1 ? `Добавить (${selected.length})` : 'Добавить'}
       isPending={create.isPending}
       error={create.error}
-      size="lg"
+      size="2xl"
     >
-      <VehicleCascadeFields
-        value={{
-          carBrandId: values.carBrandId,
-          brandModelId: values.brandModelId,
-          modelGenerationId: values.modelGenerationId,
-          generationBodyId: values.generationBodyId,
+      <VehiclePicker
+        selected={selected}
+        onChange={(vehicles) => {
+          setSelected(vehicles)
+          setError(undefined)
         }}
-        onChange={(patch) => setFields({ ...patch, vehicleId: '' })}
+        excludeIds={linkedIds}
+        error={error}
       />
-      <Field label="Поиск по автомобилям" name="q" hint="Например, Camry или 2AR-FE">
-        <SearchInput
-          className="search--block"
-          value={values.q}
-          onChange={(value) => setFields({ q: value, vehicleId: '' })}
-          placeholder="Марка, модель, поколение, код двигателя…"
-          debounce={300}
-        />
-      </Field>
-      <Field
-        label="Автомобиль"
-        name="vehicleId"
-        error={errors.vehicleId}
-        required
-        hint={vehicles.data?.hasNext ? 'Показаны первые 100 автомобилей — уточните фильтры или поиск' : undefined}
-      >
-        <VehicleSelect
-          filters={filters}
-          value={values.vehicleId}
-          onChange={(event) => setField('vehicleId', event.target.value)}
-          data-autofocus
-        />
-      </Field>
     </FormDialog>
   )
 }

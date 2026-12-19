@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { RouteDefinition } from '../core/router/Router'
+import type { IconName } from '../components/ui/Icon'
 
 export type { RouteDefinition }
 
@@ -7,6 +8,7 @@ export interface NavItem {
   to: string
   label: string
   match: RegExp
+  icon?: IconName
 }
 
 // Каталог — самостоятельный домен со своими справочниками и маршрутами

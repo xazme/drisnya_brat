@@ -26,6 +26,7 @@ export function EnginesTable({ items, actions, showBrand = false, onCreate, ...q
     columns.push({
       key: 'carBrandId',
       header: 'Марка',
+      width: '200px',
       render: (engine) => <BrandLink brandId={engine.carBrandId} brandById={brandById} tab="engines" />,
     })
   }
@@ -33,17 +34,22 @@ export function EnginesTable({ items, actions, showBrand = false, onCreate, ...q
     {
       key: 'code',
       header: 'Код',
-      render: (engine) => <span className="cell-title mono">{engine.code}</span>,
+      width: '140px',
+      render: (engine) => (
+        <span className="cell-title mono">{engine.code}</span>
+      ),
     },
     {
       key: 'capacity',
       header: 'Объём',
       align: 'right',
+      width: '120px',
       render: (engine) => formatCapacity(engine.capacity),
     },
     {
       key: 'fuelType',
       header: 'Топливо',
+      width: '160px',
       render: (engine) => <EnumText kind="fuelType" value={engine.fuelType} />,
     },
     {

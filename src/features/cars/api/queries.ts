@@ -30,7 +30,7 @@ export const useVehicle = (id: string | undefined): ItemQuery<'vehicles'> => use
 
 // Спецификации
 export const useVehicleSpecs = (params: ListParamsFor<'vehicle-specs'> = {}): ListQuery<'vehicle-specs'> =>
-  useList('vehicle-specs', params)
+  useList('vehicle-specs', params, { enabled: Boolean(params.generationBodyId) })
 
 // Двигатели
 export const useEngines = (params: ListParamsFor<'engines'> = {}): ListQuery<'engines'> => useList('engines', params)

@@ -334,6 +334,25 @@ paths:
             '*/*':
               schema:
                 $ref: "#/components/schemas/VehiclePartOemIdResponse"
+  /api/v1/management/productization/vehicle-part-oems/bulk:
+    post:
+      tags:
+      - Vehicle Part Oems
+      summary: Bulk create vehicle part OEM number links
+      operationId: bulkCreate
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BulkCreateVehiclePartOemsRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/BulkCreateVehiclePartOemsResponse"
   /api/v1/management/productization/vehicle-part-compatibilities:
     get:
       tags:
@@ -396,6 +415,25 @@ paths:
             '*/*':
               schema:
                 $ref: "#/components/schemas/VehiclePartCompatibilityIdResponse"
+  /api/v1/management/productization/vehicle-part-compatibilities/bulk:
+    post:
+      tags:
+      - Vehicle Part Compatibilities
+      summary: Bulk create vehicle part compatibilities
+      operationId: bulkCreate_1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BulkCreateVehiclePartCompatibilitiesRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/BulkCreateVehiclePartCompatibilitiesResponse"
   /api/v1/management/productization/power-trains:
     get:
       tags:
@@ -912,6 +950,28 @@ paths:
         schema:
           type: string
           format: uuid
+      responses:
+        "200":
+          description: OK
+  /api/v1/management/productization/vehicle-specs/{id}/market-spec:
+    patch:
+      tags:
+      - Vehicle Specs
+      summary: Change market spec of an existing vehicle spec
+      operationId: changeMarketSpec
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChangeVehicleSpecMarketSpecRequest"
+        required: true
       responses:
         "200":
           description: OK
@@ -2024,8 +2084,25 @@ components:
           enum:
           - LEFT
           - RIGHT
+        marketSpec:
+          type: string
+          enum:
+          - USDM
+          - JDM
+          - EDM
+          - UKDM
+          - KDM
+          - CDM
+          - GCC
+          - ADM
+          - GDM
+          - RUS
+          - LATAM
+          - IND
+          - ZAF
       required:
       - generationBodyId
+      - marketSpec
       - wheelPosition
     VehicleSpecIdResponse:
       type: object
@@ -2065,6 +2142,30 @@ components:
         id:
           type: string
           format: uuid
+    BulkCreateVehiclePartOemsRequest:
+      type: object
+      properties:
+        vehiclePartId:
+          type: string
+          format: uuid
+        oemIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+          maxItems: 500
+          minItems: 0
+      required:
+      - oemIds
+      - vehiclePartId
+    BulkCreateVehiclePartOemsResponse:
+      type: object
+      properties:
+        ids:
+          type: array
+          items:
+            type: string
+            format: uuid
     CreateVehiclePartCompatibilityRequest:
       type: object
       properties:
@@ -2083,6 +2184,30 @@ components:
         id:
           type: string
           format: uuid
+    BulkCreateVehiclePartCompatibilitiesRequest:
+      type: object
+      properties:
+        vehiclePartId:
+          type: string
+          format: uuid
+        vehicleIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+          maxItems: 500
+          minItems: 0
+      required:
+      - vehicleIds
+      - vehiclePartId
+    BulkCreateVehiclePartCompatibilitiesResponse:
+      type: object
+      properties:
+        ids:
+          type: array
+          items:
+            type: string
+            format: uuid
     CreatePowerTrainRequest:
       type: object
       properties:
@@ -2326,6 +2451,27 @@ components:
           - RIGHT
       required:
       - wheelPosition
+    ChangeVehicleSpecMarketSpecRequest:
+      type: object
+      properties:
+        marketSpec:
+          type: string
+          enum:
+          - USDM
+          - JDM
+          - EDM
+          - UKDM
+          - KDM
+          - CDM
+          - GCC
+          - ADM
+          - GDM
+          - RUS
+          - LATAM
+          - IND
+          - ZAF
+      required:
+      - marketSpec
     ChangePowerTrainWheelDriveRequest:
       type: object
       properties:
@@ -2583,6 +2729,22 @@ components:
           enum:
           - LEFT
           - RIGHT
+        vehicleSpecMarketSpec:
+          type: string
+          enum:
+          - USDM
+          - JDM
+          - EDM
+          - UKDM
+          - KDM
+          - CDM
+          - GCC
+          - ADM
+          - GDM
+          - RUS
+          - LATAM
+          - IND
+          - ZAF
         engineId:
           type: string
           format: uuid
@@ -2685,6 +2847,22 @@ components:
           enum:
           - LEFT
           - RIGHT
+        vehicleSpecMarketSpec:
+          type: string
+          enum:
+          - USDM
+          - JDM
+          - EDM
+          - UKDM
+          - KDM
+          - CDM
+          - GCC
+          - ADM
+          - GDM
+          - RUS
+          - LATAM
+          - IND
+          - ZAF
         engineId:
           type: string
           format: uuid
@@ -2748,6 +2926,22 @@ components:
           enum:
           - LEFT
           - RIGHT
+        marketSpec:
+          type: string
+          enum:
+          - USDM
+          - JDM
+          - EDM
+          - UKDM
+          - KDM
+          - CDM
+          - GCC
+          - ADM
+          - GDM
+          - RUS
+          - LATAM
+          - IND
+          - ZAF
         isDeleted:
           type: boolean
     VehicleSpecDetailsResponse:
@@ -2764,6 +2958,22 @@ components:
           enum:
           - LEFT
           - RIGHT
+        marketSpec:
+          type: string
+          enum:
+          - USDM
+          - JDM
+          - EDM
+          - UKDM
+          - KDM
+          - CDM
+          - GCC
+          - ADM
+          - GDM
+          - RUS
+          - LATAM
+          - IND
+          - ZAF
         isDeleted:
           type: boolean
         createdDateTimeUtc:
@@ -2834,6 +3044,22 @@ components:
           enum:
           - LEFT
           - RIGHT
+        vehicleSpecMarketSpec:
+          type: string
+          enum:
+          - USDM
+          - JDM
+          - EDM
+          - UKDM
+          - KDM
+          - CDM
+          - GCC
+          - ADM
+          - GDM
+          - RUS
+          - LATAM
+          - IND
+          - ZAF
         engineId:
           type: string
           format: uuid

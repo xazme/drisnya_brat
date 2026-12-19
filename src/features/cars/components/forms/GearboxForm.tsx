@@ -2,7 +2,7 @@ import type { FormEvent } from 'react'
 import { useChangeResource, useCreateResource } from '../../api/mutations'
 import type { ChangePatch } from '../../api/resources'
 import { enumLabel, enumOptions } from '../../api/types'
-import type { CarBrandLookup, GearboxLookup, GearboxType } from '../../api/types'
+import type { CarBrandLookup, CreateGearboxRequest, GearboxLookup, GearboxType, IdResponse } from '../../api/types'
 import { useFormState } from '../../../../lib/useForm'
 import { focusFirstError, isEmpty, required, validate } from '../../../../lib/validate'
 import { BrandSelect } from '../../../../domain/vehicle/components/hierarchySelects'
@@ -29,11 +29,18 @@ export interface GearboxFormProps {
   gearbox?: GearboxLookup
   brand?: CarBrandLookup
   onClose: () => void
+  onCreated?: (created: IdResponse, body: CreateGearboxRequest) => void
 }
 
-export function GearboxForm({ gearbox, brand, onClose }: GearboxFormProps) {
+export function GearboxForm({ gearbox, brand, onClose, onCreated }: GearboxFormProps) {
   const isEdit = Boolean(gearbox)
-  const create = useCreateResource('gearboxes', { silentError: true, onSuccess: onClose })
+  const create = useCreateResource('gearboxes', {
+    silentError: true,
+    onSuccess: (created, body) => {
+      onCreated?.(created, body)
+      onClose()
+    },
+  })
   const change = useChangeResource('gearboxes', { silentError: true, onSuccess: onClose })
   const form = useFormState<Values>({
     carBrandId: gearbox?.carBrandId ?? brand?.id ?? '',

@@ -1,62 +1,84 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useToast } from '../../../core/toast/toastContext'
 import { friendlyMessage } from '../../../core/api/client'
+import type { ApiError } from '../../../core/api/client'
 import type { MutationResult } from '../../../catalog/api/types'
 import { catalogApi } from '../../../catalog/api/client'
 import { useSyncAfterMutation } from '../../../catalog/api/sync'
+import { formatCount } from '../../../lib/format'
 import type { VehicleLookup } from '../../../domain/vehicle/types'
 import { vehicleTitle } from '../../../domain/vehicle/types'
 import { invalidateResource } from './consistency'
 import { appendCompatibility, appendPartOem, partReflects } from './partCache'
 import type {
+  BulkCreateVehiclePartCompatibilitiesResponse,
+  BulkCreateVehiclePartOemsResponse,
   CompatibleVehicleResponse,
-  IdResponse,
   OemLookup,
 } from './types'
 
 // --- OEM-номера запчасти ---
 
-export interface CreatePartOemVariables {
-  oemId: string
-  oem?: OemLookup
+export interface CreatePartOemsVariables {
+  oems: OemLookup[]
 }
 
-export function useCreatePartOem(
+export function useCreatePartOems(
   partId: string,
   options: { onSuccess?: () => void } = {},
-): MutationResult<IdResponse, CreatePartOemVariables> {
+): MutationResult<BulkCreateVehiclePartOemsResponse, CreatePartOemsVariables> {
   const queryClient = useQueryClient()
   const toast = useToast()
   const sync = useSyncAfterMutation(invalidateResource)
 
-  return useMutation({
-    mutationFn: ({ oemId }: CreatePartOemVariables) => catalogApi.create('vehicle-part-oems', { vehiclePartId: partId, oemId }),
-    onSuccess: (created, { oemId, oem }) => {
-      appendPartOem(queryClient, partId, {
-        vehiclePartOemId: created.id,
-        oemId,
-        oem: oem?.oem ?? '',
-        oemNormalized: oem?.oemNormalized ?? '',
-        isDeleted: false,
+  return useMutation<BulkCreateVehiclePartOemsResponse, ApiError, CreatePartOemsVariables>({
+    mutationFn: ({ oems }) =>
+      catalogApi.post<BulkCreateVehiclePartOemsResponse>('vehicle-part-oems/bulk', {
+        vehiclePartId: partId,
+        oemIds: oems.map((oem) => oem.id),
+      }),
+    onSuccess: (created, { oems }) => {
+      created.ids.forEach((id, index) => {
+        const oem = oems[index]
+        if (!oem) return
+        appendPartOem(queryClient, partId, {
+          vehiclePartOemId: id,
+          oemId: oem.id,
+          oem: oem.oem,
+          oemNormalized: oem.oemNormalized,
+          isDeleted: false,
+        })
       })
+      const createdIds = new Set(created.ids)
       sync(
         ['vehicle-part-oems'],
         partReflects(partId, (part) =>
-          part.oems.some((link) => link.vehiclePartOemId === created.id && !link.isDeleted),
+          [...createdIds].every((id) =>
+            part.oems.some((link) => link.vehiclePartOemId === id && !link.isDeleted),
+          ),
         ),
       )
-      toast.success(`OEM-номер${oem ? ` «${oem.oem}»` : ''} привязан к запчасти.`)
+      if (created.ids.length === 1) {
+        const oem = oems[0]
+        toast.success(`OEM-номер${oem ? ` «${oem.oem}»` : ''} привязан к запчасти.`)
+      } else {
+        toast.success(
+          `К запчасти привязано: ${formatCount(created.ids.length, ['OEM-номер', 'OEM-номера', 'OEM-номеров'])}.`,
+        )
+      }
       options.onSuccess?.()
     },
-    onError: (error) => toast.error('Не удалось привязать OEM-номер', friendlyMessage(error)),
+    onError: (error) => {
+      queryClient.invalidateQueries({ queryKey: ['vehicle-parts'] })
+      toast.error('Не удалось привязать OEM-номер', friendlyMessage(error))
+    },
   })
 }
 
 // --- Совместимые автомобили ---
 
-export interface CreateCompatibilityVariables {
-  vehicleId: string
-  vehicle?: VehicleLookup
+export interface CreateCompatibilitiesVariables {
+  vehicles: VehicleLookup[]
 }
 
 function toCompatibleVehicle(
@@ -78,6 +100,7 @@ function toCompatibleVehicle(
     generationBodyType: vehicle.generationBodyType,
     vehicleSpecId: vehicle.vehicleSpecId,
     vehicleSpecWheelPosition: vehicle.vehicleSpecWheelPosition,
+    vehicleSpecMarketSpec: vehicle.vehicleSpecMarketSpec,
     engineId: vehicle.engineId,
     engineCode: vehicle.engineCode,
     engineCapacity: vehicle.engineCapacity,
@@ -91,33 +114,47 @@ function toCompatibleVehicle(
   }
 }
 
-export function useCreatePartCompatibility(
+export function useCreatePartCompatibilities(
   partId: string,
   options: { onSuccess?: () => void } = {},
-): MutationResult<IdResponse, CreateCompatibilityVariables> {
+): MutationResult<BulkCreateVehiclePartCompatibilitiesResponse, CreateCompatibilitiesVariables> {
   const queryClient = useQueryClient()
   const toast = useToast()
   const sync = useSyncAfterMutation(invalidateResource)
 
-  return useMutation({
-    mutationFn: ({ vehicleId }: CreateCompatibilityVariables) =>
-      catalogApi.create('vehicle-part-compatibilities', { vehiclePartId: partId, vehicleId }),
-    onSuccess: (created, { vehicleId, vehicle }) => {
-      if (vehicle) {
-        appendCompatibility(queryClient, partId, toCompatibleVehicle(created.id, vehicleId, vehicle))
-      }
+  return useMutation<BulkCreateVehiclePartCompatibilitiesResponse, ApiError, CreateCompatibilitiesVariables>({
+    mutationFn: ({ vehicles }) =>
+      catalogApi.post<BulkCreateVehiclePartCompatibilitiesResponse>('vehicle-part-compatibilities/bulk', {
+        vehiclePartId: partId,
+        vehicleIds: vehicles.map((vehicle) => vehicle.id),
+      }),
+    onSuccess: (created, { vehicles }) => {
+      created.ids.forEach((id, index) => {
+        const vehicle = vehicles[index]
+        if (vehicle) appendCompatibility(queryClient, partId, toCompatibleVehicle(id, vehicle.id, vehicle))
+      })
+      const createdIds = new Set(created.ids)
       sync(
         ['vehicle-part-compatibilities'],
         partReflects(partId, (part) =>
-          part.compatibilities.some(
-            (link) => link.vehiclePartCompatibilityId === created.id && !link.isDeleted,
+          [...createdIds].every((id) =>
+            part.compatibilities.some((link) => link.vehiclePartCompatibilityId === id && !link.isDeleted),
           ),
         ),
       )
-      toast.success(`Автомобиль${vehicle ? ` «${vehicleTitle(vehicle)}»` : ''} добавлен в совместимые.`)
+      if (created.ids.length === 1) {
+        const vehicle = vehicles[0]
+        toast.success(`Автомобиль${vehicle ? ` «${vehicleTitle(vehicle)}»` : ''} добавлен в совместимые.`)
+      } else {
+        toast.success(
+          `В совместимые добавлено: ${formatCount(created.ids.length, ['автомобиль', 'автомобиля', 'автомобилей'])}.`,
+        )
+      }
       options.onSuccess?.()
     },
-    onError: (error) => toast.error('Не удалось добавить совместимость', friendlyMessage(error)),
+    onError: (error) => {
+      queryClient.invalidateQueries({ queryKey: ['vehicle-parts'] })
+      toast.error('Не удалось добавить совместимость', friendlyMessage(error))
+    },
   })
 }
-

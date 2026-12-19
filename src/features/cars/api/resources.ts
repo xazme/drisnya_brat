@@ -9,6 +9,7 @@ import type {
   FuelType,
   GearboxType,
   IdResponse,
+  MarketSpec,
   ListParamsFor,
   ListResult,
   Lookup,
@@ -63,7 +64,8 @@ export const RESOURCES: { [K in ResourceKey]: ResourceMeta<K> } = {
     many: 'Спецификации',
     forms: ['спецификация', 'спецификации', 'спецификаций'],
     g: 'f',
-    title: (item) => (item ? enumLabel('wheelPosition', item.wheelPosition) : undefined),
+    title: (item) =>
+      item ? `${enumLabel('wheelPosition', item.wheelPosition)} · ${enumLabel('marketSpec', item.marketSpec)}` : undefined,
     searchField: null,
   },
   engines: {
@@ -149,7 +151,7 @@ export interface ChangeShapes {
     isRestyling: boolean
   }
   'generation-bodies': { code: string; bodyType: BodyType }
-  'vehicle-specs': { wheelPosition: WheelPosition }
+  'vehicle-specs': { wheelPosition: WheelPosition; marketSpec: MarketSpec }
   engines: { code: string; capacity: number; fuelType: FuelType; fuelInjectionSystem: FuelInjectionSystem }
   gearboxes: { code: string; type: GearboxType; stages: number }
   'power-trains': { wheelDrive: WheelDrive }
@@ -182,6 +184,7 @@ const CHANGES: ChangeOps = {
   },
   'vehicle-specs': {
     wheelPosition: { operation: 'wheel-position', body: (v) => ({ wheelPosition: v }), lookup: (v) => ({ wheelPosition: v }) },
+    marketSpec: { operation: 'market-spec', body: (v) => ({ marketSpec: v }), lookup: (v) => ({ marketSpec: v }) },
   },
   engines: {
     code: { operation: 'code', body: (v) => ({ newCode: v }), lookup: (v) => ({ code: v }) },

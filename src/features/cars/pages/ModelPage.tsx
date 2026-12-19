@@ -41,9 +41,9 @@ export default function ModelPage() {
   }
 
   const crumbs: Crumb[] = [
-    { label: 'Марки автомобилей', to: paths.brands() },
-    { label: brand.data?.name ?? 'Марка', to: brand.data ? paths.brand(brand.data.id) : undefined, loading: brand.isPending },
-    { label: model.data?.name ?? 'Модель', loading: model.isPending },
+    { label: 'Марки и модели', to: paths.brands() },
+    { label: brand.data?.name ?? 'Марка', to: brand.data ? paths.brand(brand.data.id) : undefined },
+    { label: model.data?.name ?? 'Модель' },
   ]
 
   return (
@@ -56,9 +56,7 @@ export default function ModelPage() {
               {model.data.name}
               <StatusBadge resource="brand-models" isDeleted={model.data.isDeleted} />
             </>
-          ) : (
-            <span className="skeleton page-header__title-skel" aria-hidden="true" />
-          )
+          ) : null
         }
         subtitle="Поколения модели: название, годы выпуска и признак рестайлинга"
         actions={

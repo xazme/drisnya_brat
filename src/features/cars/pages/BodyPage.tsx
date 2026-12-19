@@ -18,8 +18,8 @@ import { StatusBadge } from '../components/StatusBadge'
 import { SpecsTable } from '../components/tables/SpecsTable'
 import { VehiclesTable } from '../components/tables/VehiclesTable'
 import { useEntityActions } from '../components/useEntityActions'
-import { Badge } from '../../../components/ui/Badge'
 import { Button } from '../../../components/ui/Button'
+import { Badge } from '../../../components/ui/Badge'
 import { ErrorBlock } from '../../../components/ui/Alert'
 import { PageHeader } from '../../../components/ui/PageHeader'
 import type { Crumb } from '../../../components/ui/Breadcrumbs'
@@ -54,15 +54,14 @@ export default function BodyPage() {
 
   const b = body.data
   const crumbs: Crumb[] = [
-    { label: 'Марки автомобилей', to: paths.brands() },
-    { label: brand.data?.name ?? 'Марка', to: brand.data ? paths.brand(brand.data.id) : undefined, loading: brand.isPending },
-    { label: model.data?.name ?? 'Модель', to: model.data ? paths.model(model.data.id) : undefined, loading: model.isPending },
+    { label: 'Марки и модели', to: paths.brands() },
+    { label: brand.data?.name ?? 'Марка', to: brand.data ? paths.brand(brand.data.id) : undefined },
+    { label: model.data?.name ?? 'Модель', to: model.data ? paths.model(model.data.id) : undefined },
     {
       label: generation.data?.name ?? 'Поколение',
       to: generation.data ? paths.generation(generation.data.id) : undefined,
-      loading: generation.isPending,
     },
-    { label: b?.code ?? 'Кузов', loading: body.isPending },
+    { label: b?.code ?? 'Кузов' },
   ]
 
   return (
@@ -78,9 +77,7 @@ export default function BodyPage() {
               </Badge>
               <StatusBadge resource="generation-bodies" isDeleted={b.isDeleted} />
             </>
-          ) : (
-            <span className="skeleton page-header__title-skel" aria-hidden="true" />
-          )
+          ) : null
         }
         subtitle="Кузов поколения. К нему привязываются спецификации — кузов с положением руля"
         actions={

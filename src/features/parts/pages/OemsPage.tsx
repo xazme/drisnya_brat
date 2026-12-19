@@ -1,18 +1,18 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { usePageTitle, useSearchParams } from '../../../core/router/routing'
-import { useOems } from '../api/queries'
+import { cursorPagesItems } from '../../../catalog/api/queries'
+import { InfiniteListSection } from '../../../catalog/components/InfiniteListSection'
+import { useOemsInfinite } from '../api/queries'
 import type { ListParamsFor, OemLookup } from '../api/types'
 import { OemForm } from '../components/forms/OemForm'
 import { OemsTable } from '../components/tables/OemsTable'
 import { useEntityActions } from '../components/useEntityActions'
 import type { EntityActionsApi } from '../components/useEntityActions'
-import { CursorListSection } from '../../../catalog/components/CursorListSection'
 import { Button } from '../../../components/ui/Button'
 import { PageHeader } from '../../../components/ui/PageHeader'
 import { SearchInput } from '../../../components/ui/SearchInput'
 import { Switch } from '../../../components/ui/Switch'
-import { useCursorStack } from '../../../lib/useCursorStack'
 
 // Справочник OEM-номеров; prefix-поиск на бэкенде идёт по нормализованному номеру
 export default function OemsPage() {
@@ -74,21 +74,23 @@ interface OemsSectionProps {
 }
 
 function OemsSection({ query, actions, onCreate }: OemsSectionProps) {
-  const pager = useCursorStack()
-  const oems = useOems({ ...query, cursor: pager.cursor })
+  const oems = useOemsInfinite(query)
+  const items = cursorPagesItems(oems.data)
 
   return (
-    <CursorListSection
-      pager={pager}
-      data={oems.data}
+    <InfiniteListSection
+      items={items}
       isPending={oems.isPending}
       isFetching={oems.isFetching}
-      isPlaceholderData={oems.isPlaceholderData}
       error={oems.error}
       onRetry={oems.refetch}
+      hasNextPage={Boolean(oems.hasNextPage)}
+      isFetchingNextPage={oems.isFetchingNextPage}
+      fetchNextPage={oems.fetchNextPage}
+      isFetchNextPageError={oems.isFetchNextPageError}
       labels={['OEM-номер', 'OEM-номера', 'OEM-номеров']}
-      renderTable={(items, queries) => (
-        <OemsTable items={items} {...queries} actions={actions} onCreate={onCreate} />
+      renderTable={(rows, queries) => (
+        <OemsTable items={rows} {...queries} actions={actions} onCreate={onCreate} />
       )}
     />
   )

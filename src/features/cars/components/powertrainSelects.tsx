@@ -1,12 +1,12 @@
 import { useMemo } from 'react'
-import { Select } from '../../../components/ui/Select'
+import { Combobox } from '../../../components/ui/Combobox'
 import type { SelectOption, SelectOptionGroup } from '../../../components/ui/Select'
 import { byLabel, SCOPE_PARAMS } from '../../../catalog/components/selectHelpers'
 import type { LookupSelectProps } from '../../../catalog/components/selectHelpers'
 import { formatCapacity } from '../../../lib/format'
 import { useBrands } from '../../../domain/vehicle/queries'
 import { enumLabel } from '../../../domain/vehicle/enums'
-import { useEngines, useGearboxes, usePowerTrains, useVehicleSpecs } from '../api/queries'
+import { useEngines, useGearboxes, usePowerTrains } from '../api/queries'
 
 // Группирует варианты по марке; если марка выбрана — возвращает плоский список
 function groupByBrand<L extends { id: string }>(
@@ -40,36 +40,6 @@ function groupByBrand<L extends { id: string }>(
     .map(([label, list]): SelectOptionGroup => ({ label, options: list.toSorted(byLabel(labelOf)).map(toOption) }))
 }
 
-export function SpecSelect({
-  scope = 'active',
-  generationBodyId,
-  value,
-  onChange,
-  placeholder,
-  ...rest
-}: LookupSelectProps & { generationBodyId?: string }) {
-  const { data, isPending } = useVehicleSpecs({ generationBodyId, ...SCOPE_PARAMS[scope] })
-  const options = useMemo<SelectOption[]>(
-    () =>
-      (data ?? []).map((spec) => ({
-        value: spec.id,
-        label: `${enumLabel('wheelPosition', spec.wheelPosition)}${spec.isDeleted ? ' (удалена)' : ''}`,
-      })),
-    [data],
-  )
-  return (
-    <Select
-      options={options}
-      placeholder={generationBodyId ? (placeholder ?? 'Выберите спецификацию…') : 'Сначала выберите кузов'}
-      value={value}
-      onChange={onChange}
-      loading={Boolean(generationBodyId) && isPending}
-      disabled={!generationBodyId}
-      {...rest}
-    />
-  )
-}
-
 export function EngineSelect({
   scope = 'active',
   carBrandId,
@@ -92,7 +62,7 @@ export function EngineSelect({
     [engines, brands, carBrandId],
   )
   return (
-    <Select
+    <Combobox
       options={options}
       placeholder={placeholder ?? (scope === 'active' ? 'Выберите двигатель…' : 'Все двигатели')}
       value={value}
@@ -125,7 +95,7 @@ export function GearboxSelect({
     [gearboxes, brands, carBrandId],
   )
   return (
-    <Select
+    <Combobox
       options={options}
       placeholder={placeholder ?? (scope === 'active' ? 'Выберите КПП…' : 'Все КПП')}
       value={value}
@@ -162,7 +132,7 @@ export function PowerTrainSelect({
     })
   }, [powerTrains, engines, gearboxes, brands, carBrandId])
   return (
-    <Select
+    <Combobox
       options={options}
       placeholder={placeholder ?? (scope === 'active' ? 'Выберите силовой агрегат…' : 'Все агрегаты')}
       value={value}

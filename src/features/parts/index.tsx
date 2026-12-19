@@ -22,9 +22,9 @@ export const partsCatalog: CatalogDefinition = {
   id: 'parts',
   title: 'Запчасти',
   nav: [
-    { to: paths.vehicleParts(), label: 'Запчасти', match: /^\/parts\/vehicle-parts/ },
-    { to: paths.partNames(), label: 'Названия запчастей', match: /^\/parts\/part-names/ },
-    { to: paths.oems(), label: 'OEM-номера', match: /^\/parts\/oems/ },
+    { to: paths.vehicleParts(), label: 'Запчасти', icon: 'wrench', match: /^\/parts\/vehicle-parts/ },
+    { to: paths.partNames(), label: 'Названия запчастей', icon: 'layers', match: /^\/parts\/part-names/ },
+    { to: paths.oems(), label: 'OEM-номера', icon: 'hash', match: /^\/parts\/oems/ },
   ],
   routes: [
     { path: '/parts', element: <Navigate to={paths.vehicleParts()} /> },

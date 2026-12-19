@@ -10,7 +10,10 @@ export interface VehicleSelectFilters {
 
 // Параметры списка автомобилей для селекта: форма и сам селект используют одни и те же,
 // чтобы TanStack Query переиспользовал один запрос
-export function vehicleFilterParams(filters: VehicleSelectFilters): VehicleListParams {
+export function vehicleFilterParams(
+  filters: VehicleSelectFilters,
+  size = 50,
+): Omit<VehicleListParams, 'cursor'> {
   return {
     carBrandId: filters.carBrandId || undefined,
     brandModelId: filters.brandModelId || undefined,
@@ -18,6 +21,6 @@ export function vehicleFilterParams(filters: VehicleSelectFilters): VehicleListP
     generationBodyId: filters.generationBodyId || undefined,
     q: filters.q || undefined,
     includeDeleted: false,
-    size: 100,
+    size,
   }
 }

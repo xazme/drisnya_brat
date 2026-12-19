@@ -53,11 +53,14 @@ export function createConsistency(config: ConsistencyConfig) {
       .getQueryCache()
       .findAll({ queryKey: [resource] })
       .filter((query) => {
-        if (query.getObserversCount() === 0 || query.queryKey[1] !== 'list') return false
+        if (query.getObserversCount() === 0) return false
+        const kind = query.queryKey[1]
+        if (kind !== 'list' && kind !== 'infinite') return false
         const params = (query.queryKey[2] ?? {}) as Record<string, unknown>
-        // Страница с курсором — произвольный срез списка: новый/изменённый объект
-        // не обязан быть на ней, поэтому сверяемся по карточке detail-запроса
-        return !params.cursor
+        // Обычная страница с курсором — произвольный срез списка: новый/изменённый
+        // объект не обязан быть на ней, поэтому сверяемся по карточке detail-запроса.
+        // Для infinite-списка проверяем первую страницу (params без cursor)
+        return kind !== 'list' || !params.cursor
       })
       .map((query) => ({ key: query.queryKey, params: (query.queryKey[2] ?? {}) as Record<string, unknown> }))
   }
@@ -139,13 +142,26 @@ export function createConsistency(config: ConsistencyConfig) {
   // Вставляет только что созданный объект в видимые списки, где ему место
   function insertIntoLists<T extends LookupBase = LookupBase>(queryClient: QueryClient, resource: string, item: T): void {
     for (const query of queryClient.getQueryCache().findAll({ queryKey: [resource] })) {
-      if (query.queryKey[1] !== 'list' || !query.state.data) continue
+      const kind = query.queryKey[1]
+      if ((kind !== 'list' && kind !== 'infinite') || !query.state.data) continue
       const params = (query.queryKey[2] ?? {}) as Record<string, unknown>
       // Не вставляем новый объект в чужие страницы курсорной пагинации
-      if (params.cursor) continue
+      if (kind === 'list' && params.cursor) continue
       if (!matchesParams(resource, params, item)) continue
       queryClient.setQueryData(query.queryKey, (old: unknown) => {
         if (Array.isArray(old)) return [item, ...old.filter((entry: T) => entry.id !== item.id)]
+        if (Array.isArray((old as { pages?: { items: T[] }[] } | null)?.pages)) {
+          const infinite = old as { pages: { items: T[] }[]; pageParams: unknown[] }
+          const [first, ...rest] = infinite.pages
+          if (!first) return old
+          return {
+            ...infinite,
+            pages: [
+              { ...first, items: [item, ...first.items.filter((entry) => entry.id !== item.id)] },
+              ...rest,
+            ],
+          }
+        }
         const page = old as { items?: T[] } | null
         return page?.items
           ? { ...page, items: [item, ...page.items.filter((entry) => entry.id !== item.id)] }

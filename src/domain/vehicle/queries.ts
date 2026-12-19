@@ -1,7 +1,7 @@
 import type { UseQueryResult } from '@tanstack/react-query'
 import type { ApiError } from '../../core/api/client'
 import type { CursorPage } from '../../catalog/api/types'
-import { useCatalogList } from '../../catalog/api/queries'
+import { useCatalogInfiniteList, useCatalogList } from '../../catalog/api/queries'
 import type {
   BrandModelListParams,
   BrandModelLookup,
@@ -41,4 +41,9 @@ export const useVehicles = (params: VehicleListParams): UseQueryResult<CursorPag
   useCatalogList<CursorPage<VehicleLookup>, VehicleListParams>('vehicles', params, {
     staleTime: 30_000,
     keepPrevious: true,
+  })
+
+export const useVehiclesInfinite = (params: Omit<VehicleListParams, 'cursor'> = {}) =>
+  useCatalogInfiniteList<VehicleLookup, Omit<VehicleListParams, 'cursor'>>('vehicles', params, {
+    staleTime: 30_000,
   })

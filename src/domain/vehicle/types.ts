@@ -2,7 +2,7 @@
 // и других каталогов, ссылающихся на автомобили (запчасти и т. п.)
 
 import type { DetailsBase, LookupBase } from '../../catalog/api/types'
-import type { BodyType, FuelType, GearboxType, WheelDrive, WheelPosition } from './enums'
+import type { BodyType, FuelType, GearboxType, MarketSpec, WheelDrive, WheelPosition } from './enums'
 
 export interface CarBrandLookup extends LookupBase {
   name: string
@@ -38,6 +38,7 @@ export interface GenerationBodyDetails extends GenerationBodyLookup, DetailsBase
 export interface VehicleSpecLookup extends LookupBase {
   generationBodyId: string
   wheelPosition: WheelPosition
+  marketSpec: MarketSpec
 }
 
 export interface VehicleSpecDetails extends VehicleSpecLookup, DetailsBase {}
@@ -54,6 +55,7 @@ export interface VehicleLookup extends LookupBase {
   generationBodyType: BodyType
   vehicleSpecId: string
   vehicleSpecWheelPosition: WheelPosition
+  vehicleSpecMarketSpec: MarketSpec
   engineId: string
   engineCode: string
   engineCapacity: number
